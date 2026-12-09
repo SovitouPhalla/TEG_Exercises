@@ -130,7 +130,7 @@ function menu(){cancelAnimationFrame(raf);g=null;$('setup').hidden=false;$('play
   chips('c-mode','mode',[['m','Meaning → type the word (harder)'],['w','Word → type it (warm-up)']]);chips('c-topic','topic',[['b','Both topics'],['q','Quantity'],['m','Money']])}
 function pool(){return ALL.filter(function(x){return C.topic==='b'||x.t===C.topic})}
 function start(){var stars=[];for(var i=0;i<70;i++)stars.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()*1.6+.4});
-  g={score:0,lvl:1,lives:5,combo:0,kills:0,ok:0,bad:0,miss:[],en:[],q:[],spawn:1,beams:[],parts:[],txt:[],stars:stars,sx:W/2,buf:'',flash:0,ban:0,paused:false,over:false};
+  g={score:0,lvl:1,lives:5,combo:0,kills:0,ok:0,bad:0,miss:[],en:[],q:[],spawn:2,beams:[],parts:[],txt:[],stars:stars,sx:W/2,buf:'',flash:0,ban:0,paused:false,over:false};
   $('setup').hidden=true;$('end').hidden=true;$('play').hidden=false;inp.value='';inp.focus();last=performance.now();raf=requestAnimationFrame(loop)}
 function wrapText(t,mw){var ws=t.split(' '),L=[],c='';ws.forEach(function(w){var n=c?c+' '+w:w;if(cx.measureText(n).width>mw&&c){L.push(c);c=w}else c=n});L.push(c);return L}
 function spawn(){var free=LANES.map(function(x,i){return i}).filter(function(i){return !g.en.some(function(e){return e.lane===i&&e.y<130})});if(!free.length)return false;
@@ -148,7 +148,7 @@ inp.oninput=function(){if(!g||g.paused||g.over){inp.value='';return}
   var hit=g.en.filter(function(e){return e.w.w.indexOf(v)===0});
   if(!hit.length){g.bad++;g.combo=0;g.flash=.25;beep(130,.1,'square');inp.value=prev;return}
   g.ok++;g.buf=v;var d=hit.filter(function(e){return e.w.w===v})[0];if(d){kill(d);g.buf='';inp.value=''}else inp.value=v};
-function update(dt){var s=g,spd=Math.min(95,28+s.lvl*5),gap=Math.max(.45,2.4*Math.pow(.88,s.lvl-1));
+function update(dt){var s=g,spd=Math.min(95,28+s.lvl*5),gap=Math.max(1.5,4.8*Math.pow(.92,s.lvl-1));
   s.spawn-=dt;if(s.spawn<=0){if(spawn())s.spawn=gap;else s.spawn=.2}
   s.en.slice().forEach(function(e){e.y+=spd*dt;if(e.y+30+e.bh>=LINE){s.en.splice(s.en.indexOf(e),1);s.lives--;s.combo=0;s.flash=.5;s.miss.push(e.w);beep(110,.3,'sawtooth');if(s.lives<=0)over()}});
   if(s.buf&&!s.en.some(match)){s.buf='';inp.value=''}
