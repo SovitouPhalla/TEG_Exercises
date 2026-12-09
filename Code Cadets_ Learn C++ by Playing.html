@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Code Cadets: Learn C++ by Playing</title>
+<meta name="claude:search" content="Code Cadets is a kids' game site that teaches complete beginners C++ in six short missions. Each mission has a lesson, quiz, bug hunt, line-ordering puzzle and a write-your-own-code challenge that runs in the page. Bright, friendly look with a star tracker. Similar to Scratch-style coding lessons or Codecademy for children.">
+<style>
+:root{--bg:#f3f7ff;--surf:#fff;--ink:#13224a;--mute:#5a678a;--line:#cfdcf5;--sun:#ffc83d;--mint:#1fb28b;--berry:#e8456b;--sky:#dcebff;--code:#0f1a38;--codeink:#e6f0ff;--okbg:#d9f6ec;--badbg:#ffe1e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c142c;--surf:#16224a;--ink:#eaf0ff;--mute:#a4b2d8;--line:#2b3b72;--sky:#1d2d5e;--code:#070d20;--okbg:#0f3b33;--badbg:#4a1a2a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c142c;--surf:#16224a;--ink:#eaf0ff;--mute:#a4b2d8;--line:#2b3b72;--sky:#1d2d5e;--code:#070d20;--okbg:#0f3b33;--badbg:#4a1a2a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Trebuchet MS","Segoe UI",Verdana,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.05;margin:.2em 0 .25em;letter-spacing:-.02em}
+h2{margin:0 0 .4em;font-size:1.5rem}
+h3{margin:0 0 .5em;font-size:1.1rem}
+p{margin:.4em 0 .8em;max-width:62ch}
+.hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.bot{width:92px;height:92px;flex:none}
+.sub{color:var(--mute);margin:0}
+.bar{height:12px;background:var(--sky);border-radius:99px;overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .4s}
+.map{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 14px;margin:0 0 6px}
+.node{flex:none;min-width:92px;border:2px solid var(--line);background:var(--surf);color:var(--ink);border-radius:16px;padding:8px 10px;text-align:left;font:inherit;cursor:pointer}
+.node b{display:block;font-size:1.3rem;line-height:1}
+.node small{color:var(--mute)}
+.node[aria-current="true"]{border-color:var(--ink);background:var(--sun);color:#13224a}
+.node[aria-current="true"] small{color:#13224a}
+.node.full{border-color:var(--mint)}
+.card{background:var(--surf);border:2px solid var(--line);border-radius:18px;padding:18px;margin:0 0 16px}
+.act-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.star{font-size:1.5rem;color:var(--line);transition:transform .2s}
+.star.on{color:var(--sun);transform:scale(1.15);text-shadow:0 0 0 #000}
+pre,textarea{font:15px/1.5 ui-monospace,"Cascadia Code",Consolas,Menlo,monospace}
+pre.code{background:var(--code);color:var(--codeink);border-radius:12px;padding:14px;margin:8px 0;overflow-x:auto;white-space:pre}
+.con{background:var(--code);color:#7dffc4;border-radius:12px;padding:10px 14px;margin:8px 0;min-height:48px;white-space:pre-wrap;font:15px/1.5 ui-monospace,Consolas,monospace}
+.con.err{color:#ff9db4}
+.con em{color:#8fa3d6;font-style:normal}
+button.b{font:inherit;font-weight:700;border:0;border-radius:12px;padding:9px 16px;background:var(--ink);color:var(--bg);cursor:pointer;margin:4px 6px 4px 0}
+button.b.go{background:var(--mint);color:#06281f}
+button.b.alt{background:var(--sky);color:var(--ink)}
+.opt{display:block;width:100%;text-align:left;font:inherit;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.opt.ok{background:var(--okbg);border-color:var(--mint)}
+.opt.bad{background:var(--badbg);border-color:var(--berry)}
+.line{display:block;width:100%;text-align:left;font:15px ui-monospace,Consolas,monospace;white-space:pre;border:2px solid transparent;background:var(--code);color:var(--codeink);padding:7px 12px;margin:3px 0;cursor:pointer;border-radius:8px;overflow-x:auto}
+.line.ok{border-color:var(--mint)}.line.bad{border-color:var(--berry)}
+.drop{min-height:56px;border:2px dashed var(--line);border-radius:12px;padding:6px;margin:8px 0}
+textarea{width:100%;min-height:170px;background:var(--code);color:var(--codeink);border:2px solid var(--line);border-radius:12px;padding:12px;resize:vertical;tab-size:4}
+.msg{min-height:1.5em;font-weight:700;margin:4px 0}
+.msg.ok{color:var(--mint)}.msg.bad{color:var(--berry)}
+.goal{background:var(--sky);border-radius:12px;padding:10px 14px;margin:0 0 10px}
+details{margin:6px 0}
+summary{cursor:pointer;color:var(--mute)}
+:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <svg class="bot" viewBox="0 0 92 92" aria-hidden="true"><rect x="16" y="26" width="60" height="50" rx="14" fill="#ffc83d"/><rect x="26" y="38" width="40" height="22" rx="8" fill="#13224a"/><circle cx="37" cy="49" r="5" fill="#7dffc4"/><circle cx="55" cy="49" r="5" fill="#7dffc4"/><rect x="40" y="66" width="12" height="4" rx="2" fill="#13224a"/><line x1="46" y1="26" x2="46" y2="12" stroke="#13224a" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="10" r="6" fill="#e8456b"/></svg>
+    <div><h1>Code Cadets</h1><p class="sub">Meet Byte the robot. Finish six missions to learn real C++, one small step at a time.</p></div>
+  </div>
+  <div class="bar" role="progressbar" aria-label="Stars collected" aria-valuemin="0" aria-valuemax="24" id="pb"><i id="pf"></i></div>
+  <p class="sub" id="ptxt"></p>
+  <nav class="map" id="map" aria-label="Missions"></nav>
+  <main id="view"></main>
+</div>
+<script>
+var H='#include <iostream>\nusing namespace std;\n\nint main() {\n',T='\n    return 0;\n}';
+function W(b){return H+b.split('\n').map(function(l){return l?'    '+l:l}).join('\n')+T}
+var M=[
+{t:'Say hello',learn:'Every C++ program has a home called <b>main</b>. Whatever is inside it runs when the program starts. To make the computer talk, use <b>cout</b> (say “see-out”). Put words inside quotes. End each instruction with a semicolon <b>;</b>, which works like a full stop for the computer.',
+ex:'cout << "Hello, World!" << endl;',
+quiz:[{q:'Which symbol ends most C++ instructions?',o:['.',';',':'],a:1,w:'The semicolon is the computer’s full stop.'},{q:'What does cout do?',o:['Prints things on the screen','Draws a cow','Saves a file'],a:0,w:'cout sends words and numbers to the screen.'}],
+bug:{l:['cout << "Hi there!" << endl;','cout << "I love code" << endl','cout << "Bye!" << endl;'],b:1,w:'Line 2 is missing its ; at the end.'},
+ord:['#include <iostream>','using namespace std;','int main() {','    cout << "Go!" << endl;','    return 0;','}'],
+goal:'Make Byte print exactly: <b>Hello, World!</b>',start:'cout << "Hello" << endl;',hint:'Change the words inside the quotes.',
+test:function(c,r){return r.out.trim()==='Hello, World!'}},
+{t:'Name your boxes',learn:'A <b>variable</b> is a labelled box that remembers something. An <b>int</b> box holds a whole number. A <b>string</b> box holds words in quotes. To make one, write the type, a name, an <b>=</b> sign and a value.',
+ex:'string name = "Sam";\nint age = 9;\ncout << name << " is " << age << endl;',
+quiz:[{q:'Which line makes a box that holds the word pizza?',o:['int food = pizza;','string food = "pizza";','int food = "pizza";'],a:1,w:'Words need the string type and quotes.'},{q:'What does int age = 9; do?',o:['Makes a box called age holding 9','Prints 9','Makes a word box'],a:0,w:'It creates a number box named age and puts 9 inside.'}],
+bug:{l:['int apples = 5;','string pet = dog;','cout << apples << endl;'],b:1,w:'Words need quotes: "dog".'},
+ord:['string name = "Mia";','int stars = 3;','cout << name << " has " << stars << endl;'],
+goal:'Fill the blanks so Byte prints: <b>My name is Sam and I am 9</b>. Use your own name and age!',start:'string name = ____;\nint age = ____;\ncout << "My name is " << name << " and I am " << age << endl;',hint:'The name needs quotes. The age does not.',
+test:function(c,r){return /^My name is \w+ and I am \d+$/.test(r.out.trim())&&/string\s+name/.test(c)&&/int\s+age/.test(c)}},
+{t:'Number crunching',learn:'C++ is a super calculator. Use <b>+</b> to add, <b>-</b> to take away, <b>*</b> to multiply and <b>/</b> to divide. You can put math inside a variable, or right after <b><<</b>.',
+ex:'int apples = 3 * 4;\ncout << "Apples: " << apples << endl;\ncout << 10 - 4 << endl;',
+quiz:[{q:'What does 2 * 5 make?',o:['7','10','25'],a:1,w:'2 times 5 is 10.'},{q:'Which symbol multiplies?',o:['x','*','#'],a:1,w:'The star * means multiply.'}],
+bug:{l:['int a = 6;','int b = 4;','int total = a x b;','cout << total << endl;'],b:2,w:'Multiply with * and not the letter x.'},
+ord:['int cookies = 4;','int friends = 3;','int total = cookies * friends;','cout << total << endl;'],
+goal:'Ana has 3 bags with 4 apples in each. Use math to print the total. Do not type 12 yourself!',start:'int bags = 3;\nint apples = 4;\n// your code here',hint:'Make a new int and multiply bags * apples.',
+test:function(c,r){return r.out.trim()==='12'&&/[*+]/.test(c)&&!/(<<|=)\s*12\b/.test(c)}},
+{t:'Do it again',learn:'A <b>loop</b> repeats code so you do not have to. <b>for (int i = 0; i < 3; i++)</b> means: start i at 0, keep going while i is less than 3, and add 1 each time. The code inside the curly braces <b>{ }</b> runs 3 times.',
+ex:'for (int i = 0; i < 3; i++) {\n    cout << "Beep!" << endl;\n}',
+quiz:[{q:'How many times does for (int i = 0; i < 4; i++) repeat?',o:['3','4','5'],a:1,w:'i goes 0, 1, 2, 3, which is 4 times.'},{q:'Where does the repeated code go?',o:['Inside the curly braces { }','After the last semicolon','Nowhere'],a:0,w:'Everything between { and } is repeated.'}],
+bug:{l:['for (int i = 0, i < 3; i++) {','    cout << "Hop!" << endl;','}'],b:0,w:'Inside for ( ), the parts are separated by semicolons, not commas.'},
+ord:['for (int i = 0; i < 2; i++) {','    cout << "Clap!" << endl;','}'],
+goal:'Use a loop to print <b>Beep</b> on 5 separate lines.',start:'for (int i = 0; i < 2; i++) {\n    cout << "Beep" << endl;\n}',hint:'Change the 2 to a 5.',
+test:function(c,r){var L=r.out.trim().split('\n');return /for/.test(c)&&L.length===5&&L.every(function(x){return x.trim()==='Beep'})}},
+{t:'Make choices',learn:'Programs can choose! <b>if</b> asks a question. When the answer is yes, its block runs. Otherwise the <b>else</b> block runs. Compare with <b>></b> (bigger), <b><</b> (smaller) and <b>==</b> (the same). It takes two equals signs, because one = already means “put this in the box”.',
+ex:'int score = 8;\nif (score > 5) {\n    cout << "You win!" << endl;\n} else {\n    cout << "Try again" << endl;\n}',
+quiz:[{q:'Which one checks if two numbers are the same?',o:['=','==','=>'],a:1,w:'Two equals signs ask the question.'},{q:'When does else run?',o:['When the if question is false','Always','Never'],a:0,w:'else is the “otherwise” plan.'}],
+bug:{l:['int lives = 3;','if (lives = 0) {','    cout << "Game over" << endl;','}'],b:1,w:'To compare, use ==. A single = puts a value in the box.'},
+ord:['int hp = 2;','if (hp > 0) {','    cout << "Alive!" << endl;','} else {','    cout << "Game over" << endl;','}'],
+goal:'Print <b>You win!</b> when score is bigger than 10. Otherwise print <b>Try again</b>. Byte will test your code with two different scores.',start:'int score = 15;\n// write your if and else here',hint:'if (score > 10) { ... } else { ... }',
+test:function(c){if(!/\bif\b/.test(c)||!/\belse\b/.test(c))return false;var a=run(c.replace(/int score = \d+;/,'int score = 15;')),b=run(c.replace(/int score = \d+;/,'int score = 3;'));return !a.err&&!b.err&&a.out.trim()==='You win!'&&b.out.trim()==='Try again'}},
+{t:'Robot parade',learn:'Time to combine everything! A loop’s counter <b>i</b> works like a variable, so each pass can print something different. A loop can also change a variable again and again.',
+ex:'for (int i = 1; i <= 3; i++) {\n    cout << "Robot " << i << endl;\n}',
+quiz:[{q:'What is i on the first pass of for (int i = 1; i <= 3; i++)?',o:['0','1','3'],a:1,w:'i starts at 1.'},{q:'How many times does that loop run?',o:['2','3','4'],a:1,w:'i is 1, 2, then 3.'}],
+bug:{l:['for (int i = 1; i <= 3; i++) {','    cout << "Robot << i << endl;','}'],b:1,w:'The quote never closes. "Robot " needs a quote on both sides.'},
+ord:['int total = 0;','for (int i = 1; i <= 3; i++) {','    total = total + i;','}','cout << total << endl;'],
+goal:'Print <b>Robot 1</b> up to <b>Robot 5</b>, each on its own line.',start:'for (int i = 1; i <= ____; i++) {\n    cout << "Robot " << ____ << endl;\n}',hint:'Fill the first blank with 5 and the second with i.',
+test:function(c,r){return /for/.test(c)&&r.out.trim()==='Robot 1\nRobot 2\nRobot 3\nRobot 4\nRobot 5'}}
+];
+var KEYS=['quiz','bug','ord','build'],cur=0,done={};
+try{done=JSON.parse(localStorage.getItem('cadets')||'{}')}catch(e){done={}}
+function save(){try{localStorage.setItem('cadets',JSON.stringify(done))}catch(e){}}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function stars(i){return KEYS.filter(function(k){return done[i+'-'+k]}).length}
+function total(){var n=0;for(var i=0;i<M.length;i++)n+=stars(i);return n}
+
+/* tiny C++ practice runner: cout, int/string variables, math, for loops, if/else */
+function run(src){
+  var lines=src.split('\n').map(function(t,i){return {t:t.trim(),n:i+1}}).filter(function(l){return l.t&&l.t.indexOf('//')!==0});
+  var root=[],st=[root];
+  try{
+    lines.forEach(function(l){var t=l.t;
+      if(/^#include/.test(t))return;
+      if(/^using namespace/.test(t)){if(t.slice(-1)!==';')throw 'Line '+l.n+': add a ; at the end.';return}
+      if(t==='}'){if(st.length>1)st.pop();return}
+      if(/^\}\s*else\s*\{$/.test(t)){if(st.length>1)st.pop();var c=st[st.length-1],p=c[c.length-1];if(!p||!p.h||!/^if/.test(p.h))throw 'Line '+l.n+': else needs an if right before it.';p.els=[];st.push(p.els);return}
+      if(/\{$/.test(t)){var nd={h:t.replace(/\s*\{$/,''),body:[],n:l.n};st[st.length-1].push(nd);st.push(nd.body);return}
+      st[st.length-1].push({s:t,n:l.n})});
+    if(st.length>1)throw 'A { is never closed with a }.';
+    var V={},out='',steps=0;
+    var ev=function(e,n){e=e.trim();if(/^[A-Za-z_]\w*$/.test(e)&&typeof V[e]==='string')return V[e];
+      var x=e.replace(/[A-Za-z_]\w*/g,function(id){if(/^_+$/.test(id))throw 'Line '+n+': fill in the blank ____ first.';if(!(id in V))throw 'Line '+n+': I do not know “'+id+'”. Make it first with int or string.';if(typeof V[id]==='string')throw 'Line '+n+': you cannot do math with words.';return V[id]});
+      if(!x||!/^[\d\s+\-*\/%().<>=!&|]+$/.test(x))throw 'Line '+n+': I cannot understand “'+e+'”.';
+      try{return Function('"use strict";return ('+x+')')()}catch(z){throw 'Line '+n+': I cannot understand “'+e+'”.'}};
+    var cout=function(s,n){var parts=[],cu='',q=false;for(var i=0;i<s.length;i++){var ch=s[i];if(ch==='"'&&s[i-1]!=='\\')q=!q;if(!q&&ch==='<'&&s[i+1]==='<'){parts.push(cu);cu='';i++;continue}cu+=ch}parts.push(cu);
+      parts.forEach(function(p){p=p.trim();var m;
+        if(p==='endl')out+='\n';
+        else if(p[0]==='"'){m=p.match(/^"((?:[^"\\]|\\.)*)"$/);if(!m)throw 'Line '+n+': a quote " is missing.';out+=m[1].replace(/\\n/g,'\n').replace(/\\"/g,'"')}
+        else{var v=ev(p,n);out+=typeof v==='boolean'?+v:v}})};
+    var exec=function(list){list.forEach(function(nd){
+      if(++steps>2000)throw 'Your loop never stops! Check its middle part.';
+      if(out.length>3000)throw 'That printed too much!';
+      var n=nd.n,m;
+      if(nd.h){var h=nd.h;
+        if(/^int main\s*\(\s*\)$/.test(h))exec(nd.body);
+        else if((m=h.match(/^for\s*\(\s*int (\w+)\s*=\s*([^;]+);\s*([^;]+);\s*(\w+)\s*(\+\+|\+=\s*\d+)\s*\)$/))){V[m[1]]=ev(m[2],n);
+          while(ev(m[3],n)){exec(nd.body);V[m[1]]+=m[5]==='++'?1:+m[5].replace(/\D/g,'')}}
+        else if((m=h.match(/^if\s*\((.+)\)$/))){if(m[1].replace(/==|<=|>=|!=/g,'').indexOf('=')>-1)throw 'Line '+n+': to compare, use == (two equals signs).';if(ev(m[1],n))exec(nd.body);else if(nd.els)exec(nd.els)}
+        else throw 'Line '+n+': check this line. A loop looks like: for (int i = 0; i < 5; i++) {';
+        return}
+      var t=nd.s;if(/^return\b/.test(t))return;
+      if(t.slice(-1)!==';')throw 'Line '+n+': this line needs a ; at the end.';
+      t=t.slice(0,-1).trim();
+      if((m=t.match(/^cout\s*<<\s*(.*)$/)))cout(m[1],n);
+      else if((m=t.match(/^(int|string)\s+(\w+)\s*=\s*(.+)$/))){var v=ev(m[3],n);
+        if(m[1]==='int'&&typeof v!=='number')throw 'Line '+n+': an int box holds numbers. Use string for words.';
+        if(m[1]==='string'&&typeof v!=='string')throw 'Line '+n+': a string box holds words in quotes.';
+        V[m[2]]=m[1]==='int'?Math.trunc(v):v}
+      else if((m=t.match(/^(\w+)\s*=\s*(.+)$/))){if(!(m[1] in V))throw 'Line '+n+': make “'+m[1]+'” first with int or string.';V[m[1]]=ev(m[2],n)}
+      else throw 'Line '+n+': I do not understand this line yet.'})};
+    exec(root);return {out:out}
+  }catch(e){return {err:typeof e==='string'?e:'Something went wrong.',out:''}}
+}
+
+function showCon(el,r){el.className='con'+(r.err?' err':'');el.innerHTML=r.err?esc(r.err):(r.out?esc(r.out):'<em>(nothing printed)</em>')}
+function refresh(){
+  var n=total(),max=M.length*4;
+  document.getElementById('pf').style.width=(n/max*100)+'%';
+  document.getElementById('pb').setAttribute('aria-valuenow',n);
+  document.getElementById('ptxt').textContent=n===max?'All 24 stars! You are a C++ Cadet. Try the free playground.':n+' of '+max+' stars collected.';
+  var h='';M.forEach(function(m,i){var s=stars(i);h+='<button class="node'+(s===4?' full':'')+'" data-m="'+i+'"'+(i===cur?' aria-current="true"':'')+'><b>'+(i+1)+'</b>'+esc(m.t)+'<br><small>'+s+' of 4 stars</small></button>'});
+  h+='<button class="node" data-m="6"'+(cur===6?' aria-current="true"':'')+'><b>+</b>Free play<br><small>no rules</small></button>';
+  document.getElementById('map').innerHTML=h;
+  var nodes=document.querySelectorAll('.node');Array.prototype.forEach.call(nodes,function(b){b.onclick=function(){cur=+b.dataset.m;draw()}});
+}
+function award(k){done[cur+'-'+k]=1;save();var s=document.getElementById('s-'+k);if(s)s.classList.add('on');refresh()}
+function head(k,title){return '<div class="act-head"><h3>'+title+'</h3><span class="star'+(done[cur+'-'+k]?' on':'')+'" id="s-'+k+'" aria-label="star">★</span></div>'}
+function editor(id,start){return '<textarea id="ed-'+id+'" spellcheck="false" aria-label="Code editor">'+esc(start)+'</textarea><div><button class="b go" data-run="'+id+'">Run code</button>'+(id==='build'?'<button class="b" data-chk="1">Check my answer</button>':'')+'<button class="b alt" data-reset="'+id+'">Start over</button></div><div class="con" id="con-'+id+'"><em>Byte’s screen. Press Run code.</em></div>'}
+
+function draw(){
+  refresh();var v=document.getElementById('view');
+  if(cur===6){v.innerHTML='<div class="card"><h2>Free play</h2><p>Write anything you have learned. Byte understands cout, int, string, math, for loops and if/else.</p>'+editor('free','cout << "Byte says hi!" << endl;')+'</div>';wire(null);return}
+  var m=M[cur],h='<div class="card"><h2>Mission '+(cur+1)+': '+esc(m.t)+'</h2><p>'+m.learn+'</p><pre class="code">'+esc(W(m.ex))+'</pre><button class="b go" data-ex="1">Run this example</button><div class="con" id="con-ex"><em>Press the button to see what it prints.</em></div></div>';
+  h+='<div class="card">'+head('quiz','Quick quiz')+'<div id="quiz"></div><div class="msg" id="qm"></div></div>';
+  h+='<div class="card">'+head('bug','Bug hunt')+'<p>One line has a bug. Click it!</p><div id="bug"></div><div class="msg" id="bm"></div></div>';
+  h+='<div class="card">'+head('ord','Line up the code')+'<p>Tap the lines in the right order. Tap a placed line to take it back.</p><div class="drop" id="ans" aria-label="Your order"></div><div id="pool"></div><button class="b" data-ord="1">Check order</button><button class="b alt" data-ordr="1">Clear</button><div class="msg" id="om"></div></div>';
+  h+='<div class="card">'+head('build','Your turn: write the code')+'<div class="goal">'+m.goal+'</div>'+editor('build',m.start)+'<div class="msg" id="gm"></div><details><summary>Need a hint?</summary><p>'+esc(m.hint)+'</p></details></div>';
+  v.innerHTML=h;
+  var q=document.getElementById('quiz'),right={};
+  m.quiz.forEach(function(x,qi){var d=document.createElement('div');d.innerHTML='<p><b>'+esc(x.q)+'</b></p>';
+    x.o.forEach(function(o,oi){var b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=function(){
+      if(oi===x.a){b.className='opt ok';right[qi]=1;document.getElementById('qm').className='msg ok';document.getElementById('qm').textContent=x.w;
+        if(Object.keys(right).length===m.quiz.length){award('quiz');document.getElementById('qm').textContent='Both right! '+x.w}}
+      else{b.className='opt bad';document.getElementById('qm').className='msg bad';document.getElementById('qm').textContent='Not quite. Try another answer.'}};d.appendChild(b)});q.appendChild(d)});
+  var bg=document.getElementById('bug');
+  m.bug.l.forEach(function(l,i){var b=document.createElement('button');b.className='line';b.textContent=l;b.onclick=function(){var bm=document.getElementById('bm');
+    if(i===m.bug.b){b.className='line ok';bm.className='msg ok';bm.textContent='Found it! '+m.bug.w;award('bug')}
+    else{b.className='line bad';bm.className='msg bad';bm.textContent='That line is fine. Look again.'}};bg.appendChild(b)});
+  var order=m.ord.map(function(x,i){return i}),pl=order.slice().sort(function(a,b){return ((a*7+3)%5)-((b*7+3)%5)||b-a}),ans=[];
+  if(pl.join()===order.join())pl.reverse();
+  function dr(){var a=document.getElementById('ans'),p=document.getElementById('pool');a.innerHTML='';p.innerHTML='';
+    ans.forEach(function(i,k){var b=document.createElement('button');b.className='line';b.textContent=m.ord[i];b.onclick=function(){ans.splice(k,1);pl.push(i);dr()};a.appendChild(b)});
+    pl.forEach(function(i,k){var b=document.createElement('button');b.className='line';b.style.opacity='.9';b.textContent=m.ord[i];b.onclick=function(){pl.splice(k,1);ans.push(i);dr()};p.appendChild(b)})}
+  dr();
+  wire(m,function(){var om=document.getElementById('om');if(ans.length<order.length){om.className='msg bad';om.textContent='Place every line first.';return}
+    if(ans.every(function(x,k){return m.ord[x]===m.ord[order[k]]})){om.className='msg ok';om.textContent='Perfect order!';award('ord')}else{om.className='msg bad';om.textContent='Not yet. Think about what must come first.'}},function(){pl=pl.concat(ans);ans=[];dr()})
+}
+function code(id,m){var t=document.getElementById('ed-'+id).value;return id==='build'?W(t):(id==='free'?W(t):t)}
+function wire(m,chk,clr){
+  var v=document.getElementById('view');
+  v.onclick=function(e){var t=e.target;
+    if(t.dataset.ex){showCon(document.getElementById('con-ex'),run(W(m.ex)))}
+    if(t.dataset.run){showCon(document.getElementById('con-'+t.dataset.run),run(code(t.dataset.run)))}
+    if(t.dataset.reset){var id=t.dataset.reset;document.getElementById('ed-'+id).value=id==='build'?m.start:'cout << "Byte says hi!" << endl;'}
+    if(t.dataset.chk){var c=code('build'),r=run(c),g=document.getElementById('gm');showCon(document.getElementById('con-build'),r);
+      if(r.err){g.className='msg bad';g.textContent='Byte hit a problem. Read the red message.'}
+      else if(m.test(c,r)){g.className='msg ok';g.textContent='Mission code works! Star earned.';award('build')}
+      else{g.className='msg bad';g.textContent='It runs, but it is not the answer we asked for yet. Re-read the goal.'}}
+    if(t.dataset.ord&&chk)chk();
+    if(t.dataset.ordr&&clr)clr()};
+  v.onkeydown=function(e){if(e.target.tagName==='TEXTAREA'&&e.key==='Tab'){e.preventDefault();var a=e.target,s=a.selectionStart;a.value=a.value.slice(0,s)+'    '+a.value.slice(a.selectionEnd);a.selectionStart=a.selectionEnd=s+4}}
+}
+draw();
+</script>
+</body>
+</html>

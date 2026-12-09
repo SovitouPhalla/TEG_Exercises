@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Byte’s Code Arcade</title>
+<meta name="claude:search" content="Byte’s Code Arcade is a game site for young kids and absolute beginners to meet C++ ideas through five quick mini-games: building cout lines from blocks, sorting int and string boxes, squashing missing-semicolon bugs, programming a robot with a for loop, and picking if/else paths. Big buttons, emoji, very short instructions, read-aloud button, hearts, stars and XP levels. Arcade look.">
+<style>
+:root{--bg:#eaf2ff;--pan:#fff;--ink:#1b1245;--mute:#5d5a85;--y:#ffc400;--c:#12b8c4;--p:#ff4d94;--g:#1fb85a;--line:#1b1245;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#140d3a;--pan:#251a63;--ink:#fff;--mute:#b9b3ee;--line:#000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#140d3a;--pan:#251a63;--ink:#fff;--mute:#b9b3ee;--line:#000;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.4 "Arial Rounded MT Bold","Trebuchet MS",Verdana,sans-serif;-webkit-tap-highlight-color:transparent}
+#app{max-width:760px;margin:0 auto;padding:14px 14px 50px}
+h1{font-size:clamp(2rem,9vw,3.2rem);margin:0;line-height:1;letter-spacing:-.02em}
+h2{font-size:2rem;margin:.2em 0}
+p{margin:.3em 0}
+button{font:inherit;color:var(--ink);cursor:pointer}
+.b{border:3px solid var(--line);background:var(--pan);border-radius:18px;padding:12px 18px;box-shadow:0 5px 0 var(--line);font-weight:700}
+.b:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.b.y{background:var(--y);color:#1b1245}.b.g{background:var(--g);color:#fff}.b.sm{padding:6px 12px;font-size:1rem}
+.b:disabled{opacity:.45}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.hero{display:flex;align-items:center;gap:12px;margin:6px 0 12px}
+.hero .bot{font-size:4rem;line-height:1}
+.xp{background:var(--pan);border:3px solid var(--line);border-radius:99px;height:24px;overflow:hidden;margin:6px 0}
+.xp i{display:block;height:100%;background:var(--p);width:0;transition:width .5s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}
+.gc{text-align:left;padding:16px;border:3px solid var(--line);border-radius:22px;background:var(--pan);box-shadow:0 6px 0 var(--line)}
+.gc:active{transform:translateY(5px);box-shadow:0 1px 0 var(--line)}
+.gc .e{font-size:3rem;display:block}.gc b{font-size:1.2rem}.gc .s{display:block;font-size:1.4rem;letter-spacing:2px;margin-top:4px}
+.ins{background:var(--y);color:#1b1245;border:3px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:700;margin-bottom:10px}
+.dots{text-align:center;letter-spacing:4px;margin-bottom:8px}
+.stage{background:var(--pan);border:3px solid var(--line);border-radius:22px;padding:16px;min-height:300px}
+.stage.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.say{font-size:1.5rem;text-align:center;margin-bottom:10px}
+.say b{display:inline-block;background:var(--c);color:#06282b;border-radius:16px;padding:4px 14px}
+.cb,pre{font:1.1rem/1.5 ui-monospace,Consolas,Menlo,monospace;background:#0f0a2e;color:#9dffd0;border-radius:14px;padding:12px 14px;margin:8px 0;min-height:54px;white-space:pre-wrap;overflow-x:auto}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.tile{font:700 1.2rem ui-monospace,Consolas,monospace;border:3px solid var(--line);background:var(--pan);border-radius:14px;padding:12px 16px;box-shadow:0 4px 0 var(--line)}
+.tile:disabled{opacity:.3}
+.chip{font:700 2.6rem ui-monospace,Consolas,monospace;text-align:center;background:#0f0a2e;color:#ffd96b;border-radius:18px;padding:18px;margin:6px 0 16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bin{border:3px solid var(--line);border-radius:22px;padding:18px 8px;font-size:1.6rem;font-weight:700;box-shadow:0 6px 0 var(--line);background:var(--c);color:#06282b}
+.bin.w{background:var(--p);color:#2b0016}
+.bin small{display:block;font-size:1rem;font-weight:400}
+.ln{display:block;width:100%;text-align:left;font:1.05rem ui-monospace,Consolas,monospace;background:#0f0a2e;color:#e6f0ff;border:3px solid transparent;border-radius:12px;padding:12px;margin:8px 0;white-space:pre;overflow-x:auto}
+.ln.fix{border-color:var(--g)}.ln.no{border-color:var(--p);animation:sh .3s}
+.track{display:flex;gap:4px;margin:12px 0}
+.cell{flex:1;aspect-ratio:1;border-radius:10px;background:#d6e1ff;display:grid;place-items:center;font-size:1.6rem}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cell{background:#35288a}}
+:root[data-theme="dark"] .cell{background:#35288a}
+.cell.t{background:var(--y)}
+.pick{display:flex;align-items:center;justify-content:center;gap:16px;margin:8px 0}
+.pick .n{font-size:3rem;min-width:2ch;text-align:center}
+.coins{font-size:1.8rem;text-align:center;word-break:break-all;margin:6px 0}
+.end{text-align:center;padding-top:20px}
+.bigstar{font-size:3.4rem}
+.tip{background:var(--pan);border:3px solid var(--line);border-radius:16px;padding:10px 14px;margin:12px 0}
+.toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;transform:translateX(-50%);background:var(--y);color:#1b1245;border:3px solid var(--line);border-radius:99px;padding:8px 22px;font-weight:700;z-index:9}
+.cf{position:fixed;top:-2rem;font-size:1.8rem;animation:fall 2s linear forwards;pointer-events:none;z-index:8}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+:focus-visible{outline:4px solid var(--p);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function sh(a){return a.slice().sort(function(){return Math.random()-.5})}
+var S={xp:0,st:{},mute:false};
+try{var sv=JSON.parse(localStorage.getItem('arcade')||'null');if(sv)S=sv}catch(e){}
+function save(){try{localStorage.setItem('arcade',JSON.stringify(S))}catch(e){}}
+var ac;function beep(f,d,t){if(S.mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function yay(){beep(660,.12);setTimeout(function(){beep(880,.18)},120)}
+function oops(){beep(150,.25,'square')}
+function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},1900)}
+function confetti(n){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;var E=['⭐','🎉','✨','💜','🟡'];for(var i=0;i<n;i++){var s=document.createElement('span');s.className='cf';s.textContent=E[i%5];s.style.left=Math.random()*95+'%';s.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(s);setTimeout(function(x){x.remove()},3000,s)}}
+function lvl(){return Math.floor(S.xp/50)+1}
+function totalStars(){var n=0;for(var k in S.st)n+=S.st[k];return n}
+
+var G=[
+{id:'talk',e:'💬',n:'Talk, Byte!',r:3,ins:'Tap the blocks in order. Make Byte say the word.',tip:'cout prints words. Words go in quotes.',code:'cout << "Hi!";',
+ round:function(r,st,A){var w=['Hi!','Meow!','Boom!'][r],ans=['cout','<<','"'+w+'"',';'],built=[],btns=[];
+  st.innerHTML='<div class="say">Byte says: <b>'+esc(w)+'</b></div><div class="cb" id="cb"></div><div class="tiles" id="tl"></div><div style="text-align:center"><button class="b sm" id="un">⌫ Undo</button></div><div class="say" id="by" style="font-size:3rem"></div>';
+  function up(){$('cb').textContent=built.join(' ')}
+  sh(['cout','<<','"'+w+'"',w,';',':']).forEach(function(t){var b=document.createElement('button');b.className='tile';b.textContent=t;b.onclick=function(){if(A.busy())return;b.disabled=true;built.push(t);btns.push(b);up();
+   if(built.length===4){if(built.join('|')===ans.join('|')){$('by').textContent='🤖 '+w;A.ok()}else{A.bad();built=[];btns.forEach(function(x){x.disabled=false});btns=[];up()}}};btns.push;$('tl').appendChild(b)});
+  btns=[];$('un').onclick=function(){if(A.busy()||!built.length)return;built.pop();var b=btns.pop();b.disabled=false;up()}}},
+{id:'box',e:'📦',n:'Box Sort',r:8,ins:'Is it a number or a word? Tap the right box.',tip:'int is for numbers. string is for words in quotes.',code:'int age = 9;\nstring pet = "dog";',
+ init:function(){this.items=sh(['7','"cat"','42','"pizza"','100','"hi"','3','"dog"'])},
+ round:function(r,st,A){var v=this.items[r],isW=v[0]==='"';
+  st.innerHTML='<div class="chip">'+esc(v)+'</div><div class="two"><button class="bin" id="bi">🔢<br>int<small>numbers</small></button><button class="bin w" id="bs">🔤<br>string<small>words</small></button></div>';
+  $('bi').onclick=function(){isW?A.bad():A.ok()};$('bs').onclick=function(){isW?A.ok():A.bad()}}},
+{id:'bug',e:'🐛',n:'Bug Squash',r:3,ins:'Find lines with no semicolon. Squash them!',tip:'Every instruction ends with ;',code:'cout << "Hi";',
+ data:[[['cout << "Hi" << endl;',0],['cout << "Yo" << endl',1],['int x = 5',1],['cout << x;',0]],
+       [['int age = 9;',0],['string pet = "dog"',1],['cout << pet;',0],['cout << age',1]],
+       [['int a = 2 + 3',1],['int b = a * 2;',0],['cout << b << endl',1],['return 0;',0]]],
+ round:function(r,st,A){var d=this.data[r],left=d.filter(function(x){return x[1]}).length;
+  st.innerHTML='<div class="say">Tap the 🐛 lines</div>';
+  d.forEach(function(x){var b=document.createElement('button');b.className='ln';b.textContent=x[0];b.onclick=function(){if(A.busy()||b.dataset.d)return;
+   if(x[1]){b.dataset.d=1;b.textContent=x[0]+';  ✅';b.className='ln fix';if(--left===0)A.ok()}else{A.bad();b.className='ln no';setTimeout(function(){b.className='ln'},400)}};st.appendChild(b)})}},
+{id:'loop',e:'🤖',n:'Loop Bot',r:3,ins:'Pick how many steps. Help Byte reach the star.',tip:'A for loop repeats code. i < 5 means 5 times.',code:'for (int i = 0; i < 5; i++) {\n  step();\n}',
+ round:function(r,st,A){var T=[3,5,7][r],N=1,run=false;
+  st.innerHTML='<div class="track" id="tr"></div><pre id="cd"></pre><div class="pick"><button class="b" id="mn">➖</button><span class="n" id="nn"></span><button class="b" id="pl">➕</button></div><div style="text-align:center"><button class="b g" id="go">▶ Go!</button></div>';
+  function draw(p){$('tr').innerHTML='';for(var i=0;i<9;i++){var c=document.createElement('div');c.className='cell'+(i===T?' t':'');c.textContent=i===p?'🤖':(i===T?'⭐':'');$('tr').appendChild(c)}
+   $('nn').textContent=N;$('cd').textContent='for (int i = 0; i < '+N+'; i++) {\n  step();\n}'}
+  draw(0);
+  $('mn').onclick=function(){if(!run&&N>1){N--;draw(0)}};$('pl').onclick=function(){if(!run&&N<8){N++;draw(0)}};
+  $('go').onclick=function(){if(run||A.busy())return;run=true;var p=0;A.timer(setInterval(function(){if(p<N){p++;draw(p);beep(300+p*60,.08)}else{A.timer(null);if(p===T)A.ok();else{A.bad();setTimeout(function(){run=false;draw(0)},700)}}},380))}}},
+{id:'if',e:'🚦',n:'Pick a Path',r:5,ins:'Read the rule. Tap what Byte does.',tip:'if asks a question. else is the other plan.',code:'if (coins > 5) {\n  buy();\n} else {\n  save();\n}',
+ data:[[3,'>'],[8,'>'],[5,'>'],[4,'<'],[5,'==']],
+ round:function(r,st,A){var d=this.data[r],c=d[0],o=d[1],yes=Function('return '+c+o+'5')();
+  st.innerHTML='<pre>if (coins '+o+' 5) {\n  buy();\n} else {\n  save();\n}</pre><div class="say">coins = <b>'+c+'</b></div><div class="coins">'+'🪙'.repeat(c)+'</div><div class="two"><button class="bin" id="by">🛒<br>buy()</button><button class="bin w" id="sv">🐷<br>save()</button></div>';
+  $('by').onclick=function(){yes?A.ok():A.bad()};$('sv').onclick=function(){yes?A.bad():A.ok()}}}
+];
+var app=$('app'),cur=0,hearts=3,rd=0,busy=false,tm=null;
+function stop(){if(tm){clearInterval(tm);tm=null}}
+function home(){stop();var l=lvl(),n=totalStars();
+  var h='<div class="top"><span></span><button class="b sm" id="mu" aria-label="Sound">'+(S.mute?'🔕':'🔔')+'</button></div><div class="hero"><span class="bot">🤖</span><div><h1>Byte’s Code Arcade</h1><p>Pick a game!</p></div></div><div>⭐ '+n+' / '+G.length*3+' &nbsp; Level '+l+'</div><div class="xp"><i style="width:'+(S.xp%50)*2+'%"></i></div>';
+  if(n===G.length*3)h+='<div class="tip">🏆 You are a Code Champion!</div>';
+  h+='<div class="grid">';G.forEach(function(g,i){var s=S.st[g.id]||0;h+='<button class="gc" data-i="'+i+'"><span class="e">'+g.e+'</span><b>'+g.n+'</b><span class="s">'+'⭐'.repeat(s)+'☆'.repeat(3-s)+'</span></button>'});
+  app.innerHTML=h+'</div>';
+  $('mu').onclick=function(){S.mute=!S.mute;save();home()};
+  Array.prototype.forEach.call(document.querySelectorAll('.gc'),function(b){b.onclick=function(){start(+b.dataset.i)}})}
+function start(i){stop();cur=i;hearts=3;rd=0;var g=G[i];if(g.init)g.init();
+  app.innerHTML='<div class="top"><button class="b sm" id="hm">⬅ Home</button><span id="hr" aria-label="Hearts"></span><button class="b sm" id="rd" aria-label="Read aloud">🔊</button></div><div class="ins">'+esc(g.ins)+'</div><div class="dots" id="dt"></div><div class="stage" id="sg"></div>';
+  $('hm').onclick=home;$('rd').onclick=function(){say(g.ins)};show()}
+function hr(){$('hr').textContent='❤️'.repeat(hearts)+'🖤'.repeat(3-hearts)}
+var A={busy:function(){return busy},timer:function(t){stop();tm=t},
+ ok:function(){busy=true;yay();confetti(6);var l=lvl();S.xp+=10;save();if(lvl()>l)toast('⬆ Level '+lvl()+'!');rd++;setTimeout(show,950)},
+ bad:function(){if(busy)return;oops();hearts--;hr();var s=$('sg');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');if(hearts<=0){busy=true;setTimeout(over,700)}}};
+function show(){busy=false;var g=G[cur];hr();if(rd>=g.r)return finish();
+  var d='';for(var i=0;i<g.r;i++)d+=i<rd?'🟢':i===rd?'🟡':'⚪';$('dt').textContent=d;$('sg').innerHTML='';g.round(rd,$('sg'),A)}
+function finish(){var g=G[cur],s=hearts>=3?3:hearts;S.st[g.id]=Math.max(S.st[g.id]||0,s);save();confetti(30);yay();
+  app.innerHTML='<div class="end"><div class="bigstar">'+'⭐'.repeat(s)+'</div><h2>You did it!</h2><div class="tip">'+esc(g.tip)+'</div><pre>'+esc(g.code)+'</pre><p><button class="b y" id="ag">↻ Again</button> <button class="b g" id="nx">'+(cur<G.length-1?'Next ▶':'🏠 Home')+'</button></p></div>';
+  $('ag').onclick=function(){start(cur)};$('nx').onclick=function(){cur<G.length-1?start(cur+1):home()}}
+function over(){stop();app.innerHTML='<div class="end"><div class="bigstar">🤖💤</div><h2>Byte is sleepy!</h2><p>Try again. You can do it!</p><p><button class="b y" id="ag">↻ Try again</button> <button class="b" id="hm">🏠 Home</button></p></div>';
+  $('ag').onclick=function(){start(cur)};$('hm').onclick=home}
+home();
+</script>
+</body>
+</html>
