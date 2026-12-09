@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Word Arena: Quantity &amp; Money Vocabulary</title>
+<meta name="claude:search" content="Word Arena is a vocabulary practice game for English learners covering Topic vocabulary: Quantity and Money (abundant, ample, ratio, mortgage, dividend, overdraft and more). Four modes: a 60-second multiple-choice Word Blitz, a Match Up pairing game, a typed Fill the Gap quiz, and a searchable word list. Scores, streaks and a review of missed words. Looks like a friendly flashcard app.">
+<style>
+:root{--bg:#f6f1e7;--pan:#fffdf8;--ink:#1f2a37;--mute:#5b6675;--teal:#0f766e;--gold:#f2b705;--red:#d9432b;--ok:#d7f1e4;--no:#fbdcd5;--line:#d9cfba;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111a26;--pan:#1a2636;--ink:#eef2f7;--mute:#a3b0c2;--teal:#2dd4bf;--ok:#12453d;--no:#5a2a22;--line:#2f4058;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111a26;--pan:#1a2636;--ink:#eef2f7;--mute:#a3b0c2;--teal:#2dd4bf;--ok:#12453d;--no:#5a2a22;--line:#2f4058;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Avenir Next","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#app{max-width:720px;margin:0 auto;padding:18px 16px 60px}
+h1,.q{font-family:Georgia,"Times New Roman",serif}
+h1{font-size:clamp(2.2rem,8vw,3.2rem);line-height:1;margin:.1em 0 .15em;letter-spacing:-.02em}
+h2{font-family:Georgia,serif;margin:.2em 0}
+.sub{color:var(--mute);margin:0 0 14px}
+button{font:inherit;color:var(--ink);cursor:pointer}
+.b{border:2px solid var(--ink);background:var(--pan);border-radius:12px;padding:10px 18px;font-weight:700;box-shadow:0 3px 0 var(--ink)}
+.b:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.b.go{background:var(--gold);color:#1f2a37}.b.sm{padding:5px 12px;font-size:.95rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
+.chip{border:2px solid var(--line);background:transparent;border-radius:99px;padding:6px 16px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#06201c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#06201c}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.mode{text-align:left;background:var(--pan);border:2px solid var(--ink);border-radius:16px;padding:16px;box-shadow:0 4px 0 var(--ink)}
+.mode:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.mode .e{font-size:2rem;display:block}.mode b{font-size:1.15rem}.mode span.d{display:block;color:var(--mute);font-size:.95rem}.mode small{color:var(--teal);font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-weight:700}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;width:100%;background:var(--teal)}
+.card{background:var(--pan);border:2px solid var(--ink);border-radius:16px;padding:18px;margin-bottom:14px}
+.pos{margin:0;color:var(--mute);font-size:.9rem;text-transform:uppercase;letter-spacing:.06em}
+.q{font-size:1.45rem;line-height:1.35;margin:.2em 0 0}
+.blank{display:inline-block;border-bottom:3px solid var(--gold);padding:0 6px;font-family:ui-monospace,Consolas,monospace;font-size:1.1rem;white-space:pre-wrap}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:2px solid var(--ink);background:var(--pan);border-radius:12px;padding:12px 14px;font-size:1.1rem;font-weight:600}
+.opt.ok,.m.ok{background:var(--ok);border-color:var(--teal)}.opt.no,.m.no{background:var(--no);border-color:var(--red)}
+.msg{min-height:1.6em;font-weight:700;margin:8px 0}
+input[type=text],input[type=search]{width:100%;font:inherit;font-size:1.2rem;padding:12px;border:2px solid var(--ink);border-radius:12px;background:var(--pan);color:var(--ink);margin:6px 0 10px}
+.cols{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}
+.m{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--pan);border-radius:12px;padding:10px;margin-bottom:8px;font-size:.95rem}
+.m.on{border-color:var(--gold);background:var(--gold);color:#1f2a37}.m:disabled{opacity:.7}
+.big{font-family:Georgia,serif;font-size:3.5rem;margin:0;line-height:1}
+.miss{list-style:none;padding:0}.miss li{border-top:1px solid var(--line);padding:8px 0}
+.tag{font-size:.75rem;background:var(--line);border-radius:6px;padding:1px 7px;margin-left:6px;color:var(--mute)}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var Q=`abundant|adj|existing in very large amounts|Fish are ___ in these waters, so fishermen rarely go home empty-handed.
+ample|adj|more than enough|We have ___ time before the train leaves.
+area|n|the size of a flat surface, in square units|The ___ of the room is twenty square metres.
+average|n,adj|the typical amount, found by adding numbers and dividing|The ___ age of the class is fifteen.
+batch|v,n|a group of things made or dealt with together|The baker took a ___ of bread out of the oven.
+bulk|n|the main or largest part of something|The ___ of the budget goes on salaries.
+considerable|adj|fairly large; worth noticing|She spent a ___ amount of time on the project.
+countless|adj|too many to count|There are ___ stars in the sky.
+dimension|n|a measurement such as length, width or height|Measure each ___ of the box: length, width and height.
+diminish|v|to become or make smaller or less|Her enthusiasm will ___ if the work stays boring.
+equation|n|a statement that two mathematical expressions are equal|Solve the ___: 2x + 3 = 11.
+equidistant|adj|the same distance from two or more places|The café is ___ from both stations.
+expand|v|to become bigger|The company plans to ___ into new markets.
+extent|n|how large or serious something is|Nobody knows the full ___ of the damage.
+finite|adj|having a limit; not infinite|Oil is a ___ resource, so it will run out one day.
+force|v,n|physical strength or power that moves or changes things|Gravity is the ___ that pulls objects towards the Earth.
+fraction|n|a part of a whole number, such as ½|Three quarters is a ___ of the whole.
+heap|v,n|a large untidy pile|There was a ___ of dirty clothes on the floor.
+imbalance|n|a situation where things are not equal or fair|There is a gender ___ in the team: nine men and one woman.
+immense|adj|extremely large|The blue whale is an ___ animal.
+intensity|n|the strength or force of something|The ___ of the storm increased overnight.
+magnitude|n|the great size or importance of something|Nobody understood the ___ of the problem.
+major|adj|very large or important|A ___ road runs through the city centre.
+mass|n|a large amount or number of something|A ___ of dark clouds was gathering.
+meagre|adj|very small in amount and not enough|He lived on a ___ salary.
+minor|adj|small and not very important|It’s only a ___ problem, so don’t worry.
+minute|adj|extremely small (say my-NYOOT)|The scientist found ___ traces of dust.
+multiple|n,adj|a number that another number divides into exactly|Twelve is a ___ of three.
+proportion|n|a part of a whole; the relationship between amounts|A large ___ of students walk to school.
+quantify|v|to measure something or express it as a number|It is hard to ___ the benefits of friendship.
+rate|v,n|the speed or frequency at which something happens|The unemployment ___ fell last month.
+ratio|n|the relationship between two amounts, such as 2:1|The ___ of boys to girls is three to two.
+ration|v,n|a limited share of food or supplies|During the war, each family got a weekly ___ of sugar.
+shrink|v|to become smaller|Wool jumpers can ___ in a hot wash.
+sufficient|adj|enough|Do we have ___ food for ten people?
+sum|n|an amount of money; the total of numbers added|She paid a large ___ for the painting.
+uneven|adj|not flat, equal or regular|The path was ___, so we walked slowly.
+vast|adj|extremely large in area or amount|The desert is a ___ area of sand.
+volume|n|the amount of space inside something|The ___ of this bottle is one litre.
+widespread|adj|found or happening in many places|There is ___ concern about pollution.`;
+var M=`benefit|v,n|money paid by the state to people who need help|Citizens in need receive a state ___ each month.
+compensation|n|money paid to someone for loss or injury|The airline paid passengers ___ for the cancelled flight.
+damages|n|money a court orders someone to pay for harm done|The newspaper had to pay £50,000 in ___.
+debt|n|money that you owe|He is working two jobs to pay off his ___.
+deduct|v|to take an amount away from a total|The company will ___ tax from your salary.
+deposit|v,n|to put money into a bank account|I need to ___ my wages into my account.
+direct debit|n phr|an arrangement letting a company take money from your account regularly|I pay my phone bill by ___.
+dividend|n|a share of a company’s profit paid to its shareholders|Shareholders received a ___ of 5%.
+down payment|n phr|the first part of the price, paid when buying something expensive|They saved for years for a ___ on a house.
+finance|v,n|to provide the money for something|A bank agreed to ___ the new building.
+insurance|n|an agreement to pay for loss or damage in return for regular payments|Car ___ is compulsory in many countries.
+interest|n|money paid for borrowing, or earned on savings|The bank pays 2% ___ on savings.
+investment|n|money put into a business or property to make a profit|Buying property can be a good ___.
+lump sum|n phr|one large payment instead of small regular ones|He retired and received a ___ of £50,000.
+mortgage|n|a loan from a bank to buy a home|They took out a 25-year ___.
+overdraft|n|money you owe the bank after spending more than you have|I’m £200 in ___ until payday.
+pension|n|regular money paid to people after they retire|My grandfather lives on a small state ___.
+share|n|one equal part of a company that you can buy|She bought a ___ in the company.
+speculate|v|to buy things hoping prices will rise, accepting the risk of loss|Some investors ___ on the stock market to get rich quickly.
+withdraw|v|to take money out of a bank account|You can ___ cash from any cash machine.`;
+function parse(s,t){return s.split('\n').map(function(l){var a=l.split('|');return {w:a[0],p:a[1],d:a[2],s:a[3],t:t}})}
+var ALL=parse(Q,'q').concat(parse(M,'m'));
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function sh(a){return a.slice().sort(function(){return Math.random()-.5})}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+var S={best:{}};try{var sv=JSON.parse(localStorage.getItem('wordarena')||'null');if(sv)S=sv}catch(e){}
+function save(){try{localStorage.setItem('wordarena',JSON.stringify(S))}catch(e){}}
+var topic='b',tm=null,app=$('app');
+function pool(){return ALL.filter(function(x){return topic==='b'||x.t===topic})}
+function pp(c){return c.p.split(',')[0]}
+function dist(c){var o=sh(pool().filter(function(x){return x!==c})),s=o.filter(function(x){return pp(x)===pp(c)});return s.concat(o.filter(function(x){return s.indexOf(x)<0})).slice(0,3)}
+function clear(){if(tm){clearInterval(tm);tm=null}document.onkeydown=null}
+var MODES=[['blitz','⚡','Word Blitz','60 seconds. Pick the word that matches the meaning.'],['match','🧩','Match Up','Join six words to their meanings.'],['gap','✍️','Fill the Gap','Type the missing word in ten sentences.'],['list','📖','Word List','Study every word with its meaning.']];
+function home(){clear();var n=pool().length,h='<h1>Word Arena</h1><p class="sub">Topic vocabulary practice: Quantity and Money.</p><div class="chips" role="group" aria-label="Choose a topic">';
+  [['b','Both topics'],['q','Quantity'],['m','Money']].forEach(function(t){h+='<button class="chip" data-t="'+t[0]+'" aria-pressed="'+(topic===t[0])+'">'+t[1]+'</button>'});
+  h+='</div><div class="grid">';MODES.forEach(function(m){var b=S.best[m[0]+topic];h+='<button class="mode" data-m="'+m[0]+'"><span class="e">'+m[1]+'</span><b>'+m[2]+'</b><span class="d">'+m[3]+'</span>'+(b!==undefined&&m[0]!=='list'?'<small>Best: '+b+'</small>':'')+'</button>'});
+  app.innerHTML=h+'</div><p class="sub" style="margin-top:18px">'+n+' words in this topic.</p>';
+  Array.prototype.forEach.call(app.querySelectorAll('.chip'),function(b){b.onclick=function(){topic=b.dataset.t;home()}});
+  Array.prototype.forEach.call(app.querySelectorAll('.mode'),function(b){b.onclick=function(){({blitz:blitz,match:match,gap:gap,list:list})[b.dataset.m]()}})}
+function results(id,fn,line,score,miss,note){clear();var k=id+topic,b=S.best[k]===undefined?-1:S.best[k],nb=score>b;if(nb){S.best[k]=score;save()}
+  var u=[];miss.forEach(function(c){if(u.indexOf(c)<0)u.push(c)});
+  var h='<div style="text-align:center;padding-top:10px"><p class="pos">Round complete</p><p class="big">'+esc(line)+'</p><p class="msg">'+(nb?'🏆 New best score!':'Best score: '+S.best[k])+(note?' · '+esc(note):'')+'</p></div>';
+  if(u.length){h+='<h2>Words to review</h2><ul class="miss">';u.forEach(function(c){h+='<li><b>'+esc(c.w)+'</b><span class="tag">'+esc(c.p)+'</span><br>'+esc(cap(c.d))+'</li>'});h+='</ul>'}else h+='<p class="msg">Perfect! Nothing to review. 🌟</p>';
+  app.innerHTML=h+'<p><button class="b go" id="ag">↻ Play again</button> <button class="b" id="hm">Home</button></p>';$('ag').onclick=fn;$('hm').onclick=home}
+function blitz(){clear();var P=sh(pool()),i=0,sc=0,st=0,miss=[],lock=false,over=false,c,end=Date.now()+60000,btns=[];
+  app.innerHTML='<div class="top"><button class="b sm" id="hm">⬅ Home</button><span id="hud"></span></div><div class="bar"><i id="tb"></i></div><div class="card"><p class="pos" id="pt"></p><p class="q" id="qq"></p></div><div class="opts" id="op"></div><p class="msg" id="fb" aria-live="polite"></p>';
+  $('hm').onclick=home;
+  function hud(){$('hud').textContent='Score '+sc+'  ·  🔥 '+st}
+  function pick(w,b){if(lock||over)return;lock=true;var ok=w===c;
+    if(ok){sc+=10+Math.min(st,5)*2;st++;b.classList.add('ok');$('fb').textContent='✓ Correct'}else{st=0;miss.push(c);b.classList.add('no');btns.forEach(function(x){if(x.textContent.slice(3)===c.w)x.classList.add('ok')});$('fb').textContent='✗ It was “'+c.w+'”'}
+    hud();setTimeout(function(){if(!over)next()},ok?350:1100)}
+  function next(){lock=false;$('fb').textContent='';if(i>=P.length){P=sh(pool());i=0}c=P[i++];var o=sh([c].concat(dist(c)));
+    $('pt').textContent='Which word means… ('+c.p+')';$('qq').textContent=cap(c.d);$('op').innerHTML='';btns=[];
+    o.forEach(function(x,k){var b=document.createElement('button');b.className='opt';b.textContent=(k+1)+'. '+x.w;b.onclick=function(){pick(x,b)};$('op').appendChild(b);btns.push(b)})}
+  document.onkeydown=function(e){var k=+e.key;if(k>=1&&k<=4&&btns[k-1])btns[k-1].click()};
+  hud();next();
+  tm=setInterval(function(){var l=end-Date.now();$('tb').style.width=Math.max(0,l/600)+'%';if(l<=0){over=true;results('blitz',blitz,sc+' pts',sc,miss,'Answered '+(i-1)+' questions')}},150)}
+function match(){clear();var P=sh(pool()).slice(0,6),L=sh(P),R=sh(P),sel=null,done=0,mis=0,t0=Date.now(),miss=[];
+  var h='<div class="top"><button class="b sm" id="hm">⬅ Home</button><span id="hud">0 / '+P.length+'</span></div><p class="sub">Tap a word, then tap its meaning.</p><div class="cols"><div>';
+  L.forEach(function(c,i){h+='<button class="m" data-s="l" data-i="'+i+'"><b>'+esc(c.w)+'</b></button>'});h+='</div><div>';
+  R.forEach(function(c,i){h+='<button class="m" data-s="r" data-i="'+i+'">'+esc(cap(c.d))+'</button>'});
+  app.innerHTML=h+'</div></div><p class="msg" id="fb" aria-live="polite"></p>';$('hm').onclick=home;
+  app.onclick=function(e){var b=e.target.closest('button.m');if(!b||b.disabled)return;var s=b.dataset.s,it=(s==='l'?L:R)[+b.dataset.i];
+    if(!sel||sel.s===s){if(sel)sel.b.classList.remove('on');sel={s:s,b:b,it:it};b.classList.add('on');return}
+    var a=sel.b;sel.b.classList.remove('on');
+    if(sel.it===it){[a,b].forEach(function(x){x.classList.add('ok');x.disabled=true});done++;$('hud').textContent=done+' / '+P.length;$('fb').textContent='';
+      if(done===P.length){var sec=Math.round((Date.now()-t0)/1000),sc=Math.max(0,100-mis*10-Math.floor(sec/3));app.onclick=null;results('match',match,sc+' pts',sc,miss,sec+' seconds, '+mis+' mistake'+(mis===1?'':'s'))}}
+    else{mis++;miss.push(sel.it,it);[a,b].forEach(function(x){x.classList.add('no')});setTimeout(function(){[a,b].forEach(function(x){x.classList.remove('no')})},500);$('fb').textContent='✗ Not a match'}
+    sel=null}}
+function gap(){clear();var P=sh(pool()).slice(0,10),i=0,pts=0,miss=[],c,hinted,ans;
+  function ask(){c=P[i];hinted=false;ans=false;var pt=c.s.split('___'),hint=c.w.split(' ').map(function(w){return w.charAt(0)+' '+new Array(w.length).join('_ ')}).join('   ');
+    app.innerHTML='<div class="top"><button class="b sm" id="hm">⬅ Home</button><span>'+(i+1)+' / '+P.length+'</span></div><div class="card"><p class="pos">Type the missing word ('+esc(c.p)+')</p><p class="q">'+esc(pt[0])+'<span class="blank">'+esc(hint)+'</span>'+esc(pt[1])+'</p></div><input type="text" id="in" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Your answer"><p><button class="b go" id="ck">Check</button> <button class="b" id="ht">💡 Show meaning</button></p><p class="msg" id="fb" aria-live="polite"></p><p id="hn" class="sub"></p>';
+    $('hm').onclick=home;$('ck').onclick=check;$('ht').onclick=function(){hinted=true;$('hn').textContent='Meaning: '+c.d+' (half a point)'};
+    $('in').onkeydown=function(e){if(e.key==='Enter')ans?nx():check()};$('in').focus()}
+  function check(){if(ans)return;var v=$('in').value.toLowerCase().trim().replace(/\s+/g,' ');if(!v)return;ans=true;$('in').disabled=true;
+    if(v===c.w){pts+=hinted?.5:1;$('fb').textContent='✅ Correct!'}else{miss.push(c);$('fb').textContent='❌ The answer is “'+c.w+'”'}
+    $('ck').textContent=i===P.length-1?'Finish':'Next';$('ck').onclick=nx;$('ck').focus()}
+  function nx(){i++;if(i>=P.length)results('gap',gap,pts+' / '+P.length,Math.round(pts*10),miss);else ask()}
+  ask()}
+function list(){clear();app.innerHTML='<div class="top"><button class="b sm" id="hm">⬅ Home</button><span>Word List</span></div><input type="search" id="sq" placeholder="Search words or meanings" aria-label="Search"><div id="ls"></div>';$('hm').onclick=home;
+  function draw(q){var h='';pool().slice().sort(function(a,b){return a.w<b.w?-1:1}).forEach(function(c){if(q&&(c.w+' '+c.d).toLowerCase().indexOf(q)<0)return;
+    h+='<div class="card" style="padding:12px 16px"><b style="font-size:1.15rem">'+esc(c.w)+'</b><span class="tag">'+esc(c.p)+'</span><span class="tag">'+(c.t==='q'?'Quantity':'Money')+'</span><br>'+esc(cap(c.d))+'<br><span class="sub"><i>'+esc(c.s.replace('___',c.w))+'</i></span></div>'});
+    $('ls').innerHTML=h||'<p class="sub">No words found.</p>'}
+  $('sq').oninput=function(){draw(this.value.toLowerCase().trim())};draw('')}
+home();
+</script>
+</body>
+</html>
