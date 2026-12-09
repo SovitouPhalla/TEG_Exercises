@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grammar Quest: Reported Speech, Substitution &amp; Ellipsis</title>
+<meta name="claude:search" content="Grammar Quest is a free practice site for advanced English learners with two units: Reported Speech (backshift, reported questions, reporting verbs) and Substitution and Ellipsis (one/ones, so, not, do so, the same, leaving words out). Each unit has a short guide, five exercises (multiple choice, sentence building, error spotting, typed rewriting), hearts, stars, XP and a 60-second speed round. Friendly workbook look.">
+<style>
+:root{--bg:#fbf7f0;--pan:#fff;--ink:#231f3d;--mute:#645f84;--line:#ddd5c4;--gold:#ffc233;--ok:#d6f2e2;--no:#fbdcd6;--okb:#168a55;--nob:#d33f2b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15122c;--pan:#211d45;--ink:#f4f1ff;--mute:#b4aedb;--line:#3a3468;--ok:#0f4631;--no:#5a2625;--okb:#3ddc97;--nob:#ff7b6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15122c;--pan:#211d45;--ink:#f4f1ff;--mute:#b4aedb;--line:#3a3468;--ok:#0f4631;--no:#5a2625;--okb:#3ddc97;--nob:#ff7b6b;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Avenir Next","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#app{max-width:780px;margin:0 auto;padding:18px 16px 60px}
+h1,h2,.q{font-family:Georgia,"Times New Roman",serif}
+h1{font-size:clamp(2.2rem,8vw,3.3rem);line-height:1;margin:.1em 0 .2em;letter-spacing:-.02em}
+h2{margin:.2em 0 .3em}
+.sub{color:var(--mute);margin:0 0 12px}
+button{font:inherit;color:var(--ink);cursor:pointer}
+.b{border:2px solid var(--ink);background:var(--pan);border-radius:12px;padding:9px 18px;font-weight:700;box-shadow:0 3px 0 var(--ink)}
+.b:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.b.go{background:var(--gold);color:#231f3d}.b.sm{padding:4px 12px;font-size:.95rem}
+.xpl{font-weight:700}.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 16px}.bar i{display:block;height:100%;background:var(--gold)}
+.unit,.act{display:block;width:100%;text-align:left;background:var(--pan);border:2px solid var(--ink);border-left:12px solid var(--c);border-radius:16px;padding:14px 16px;margin-bottom:14px;box-shadow:0 4px 0 var(--ink)}
+.unit:active,.act:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.unit span{font-size:2rem;margin-right:8px}.unit b{font:700 1.4rem Georgia,serif}.unit small,.act small{display:block;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.grid .act{margin:0}.act b{font-size:1.1rem}.act .st{letter-spacing:2px}
+details{background:var(--pan);border:2px solid var(--line);border-radius:14px;padding:6px 16px;margin:10px 0 18px}
+summary{font-weight:700;cursor:pointer;padding:6px 0}details p{margin:.5em 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-weight:700}
+.ins{background:var(--c);color:#fff;border-radius:12px;padding:8px 14px;font-weight:700;margin-bottom:12px}
+.card{background:var(--pan);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.q{font-size:1.35rem;line-height:1.4;margin:.1em 0}
+u{text-decoration-thickness:3px;text-decoration-color:var(--gold);text-underline-offset:4px;font-weight:700}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:2px solid var(--ink);background:var(--pan);border-radius:12px;padding:11px 14px;font-weight:600;font-size:1.05rem}
+.opt.ok{background:var(--ok);border-color:var(--okb)}.opt.no{background:var(--no);border-color:var(--nob)}.opt:disabled{cursor:default}
+.built{min-height:56px;border:2px dashed var(--line);border-radius:12px;padding:6px;margin:10px 0;display:flex;gap:6px;flex-wrap:wrap}
+.tiles{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.t{border:2px solid var(--ink);background:var(--pan);border-radius:10px;padding:6px 12px;font-weight:700;box-shadow:0 2px 0 var(--ink)}.t:disabled{opacity:.3}
+.tk{display:flex;gap:6px;flex-wrap:wrap}.tk .t{font-size:1.15rem}
+input[type=text]{width:100%;font:inherit;font-size:1.15rem;padding:12px;border:2px solid var(--ink);border-radius:12px;background:var(--pan);color:var(--ink);margin:8px 0}
+.fb{border-radius:12px;padding:10px 14px;margin:12px 0}.fb.ok{background:var(--ok)}.fb.no{background:var(--no)}
+.center{text-align:center}.big{font:700 3rem Georgia,serif;margin:.1em 0}
+.tmr{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:12px}.tmr i{display:block;height:100%;width:100%;background:var(--c)}
+:focus-visible{outline:3px solid var(--nob);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var RSG='<p><b>Backshift</b> (past reporting verb): present simple → past simple · present continuous → past continuous · present perfect and past simple → past perfect · will → would · can → could · must → had to.</p><p><b>Time and place:</b> now → then · today → that day · tomorrow → the next day · yesterday → the day before · this → that · here → there.</p><p><b>Questions:</b> use statement word order. <i>She asked where I had parked.</i> Yes/no questions take <i>if</i> or <i>whether</i>.</p><p><b>Orders and requests:</b> told / asked + person + (not) to + verb.</p><p><b>No backshift</b> is needed if the fact is still true or the reporting verb is in the present: <i>He says he lives in Rome.</i></p><p><b>Reporting verbs:</b> admit, deny, suggest + -ing · promise, refuse, offer + to-infinitive · accuse sb of -ing · apologise for -ing · insist on -ing · warn sb (not) to.</p>';
+var SEG='<p><b>Substitution</b> replaces words so we do not repeat them: <i>one / ones</i> (countable nouns) · <i>so / not</i> (after think, hope, believe, expect, suppose, be afraid) · <i>do so</i> (a verb phrase, formal) · <i>the same</i> · <i>such</i>.</p><p><b>Ellipsis</b> leaves words out when the meaning is clear: after auxiliaries and modals (<i>I can’t.</i>) · after to (<i>I’d love to.</i>) · after and / but / or (<i>She opened the door and walked in.</i>) · gapping (<i>Tom plays guitar and Anna piano.</i>).</p><p><b>Remember:</b> keep the same auxiliary. <i>Sam has finished, but I haven’t.</i></p>';
+var U=[
+{n:'Reported Speech',e:'💬',c:'#6c4fe0',g:RSG,acts:[
+{id:'r1',n:'Backshift Blitz',e:'⚡',t:'mc',ins:'Choose the correct reported sentence.',items:[
+{q:'She said, “I’m working late tonight.”',o:['She said she was working late that night.','She said she is working late tonight.','She said she had worked late that night.','She said I was working late tonight.'],w:'Present continuous → past continuous, and tonight → that night.'},
+{q:'He told me, “I’ve lost my keys.”',o:['He told me he had lost his keys.','He told me he has lost his keys.','He told me I had lost his keys.','He told me he would lose his keys.'],w:'Present perfect → past perfect, and the pronouns change.'},
+{q:'“Where did you park the car?” she asked me.',o:['She asked me where I had parked the car.','She asked me where did I park the car.','She asked me where I park the car.','She asked me where had I parked the car.'],w:'Reported questions use statement word order, and past simple → past perfect.'},
+{q:'“Don’t touch the wires!” the electrician warned us.',o:['The electrician warned us not to touch the wires.','The electrician warned us we didn’t touch the wires.','The electrician warned us do not touch the wires.','The electrician warned us from touching the wires.'],w:'warn + object + (not) to + infinitive.'},
+{q:'“Do you know the answer?” he asked her.',o:['He asked her if she knew the answer.','He asked her did she know the answer.','He asked her that she knew the answer.','He asked her whether does she know the answer.'],w:'Yes/no questions use if or whether, followed by statement word order.'},
+{q:'“I’ll call you tomorrow,” he said to me.',o:['He told me he would call me the next day.','He told me he will call you tomorrow.','He told me he would call you the next day.','He said me he would call me the next day.'],w:'tell + object, will → would, you → me, tomorrow → the next day.'},
+{q:'“This book is mine,” she said.',o:['She said that book was hers.','She said this book is mine.','She said that book was mine.','She said that book were hers.'],w:'this → that, is → was, mine → hers.'},
+{q:'“You should see a doctor,” my mother said.',o:['My mother said I should see a doctor.','My mother said me I should see a doctor.','My mother said I should have seen a doctor.','My mother said you should see a doctor.'],w:'should stays the same, you → I, and say does not take an object.'}]},
+{id:'r2',n:'Reporting Verbs',e:'🗣️',t:'mc',ins:'Choose the best reporting verb.',items:[
+{q:'“I’m sorry I broke your vase,” Ben said.',o:['apologised','accused','insisted','suggested'],w:'apologise for + -ing: Ben apologised for breaking the vase.'},
+{q:'“It wasn’t me who ate the cake!” Mia said.',o:['denied','admitted','agreed','offered'],w:'deny + -ing: Mia denied eating the cake.'},
+{q:'“Why don’t we go to the beach?” Sam said.',o:['suggested','ordered','refused','warned'],w:'suggest + -ing: Sam suggested going to the beach.'},
+{q:'“You stole my idea!” she told him.',o:['accused','promised','advised','admitted'],w:'accuse sb of + -ing: She accused him of stealing her idea.'},
+{q:'“Yes, it was me. I took the money,” he said.',o:['admitted','refused','warned','invited'],w:'admit + -ing: He admitted taking the money.'},
+{q:'“I’ll definitely be there on time,” she said.',o:['promised','threatened','suggested','complained'],w:'promise + to-infinitive: She promised to be there on time.'},
+{q:'“Careful! The ice is very thin,” he said.',o:['warned','begged','boasted','denied'],w:'warn sb that…: He warned us that the ice was very thin.'},
+{q:'“No, no, I must pay for dinner,” he said.',o:['insisted','refused','apologised','denied'],w:'insist on + -ing: He insisted on paying for dinner.'}]},
+{id:'r3',n:'Build It',e:'🧱',t:'tiles',ins:'Tap the words in the right order.',items:[
+{q:'He said, “I have never been to Paris.”',a:'He said he had never been to Paris.',x:['has','was'],w:'Present perfect → past perfect, and I → he.'},
+{q:'She asked, “Where do you live?”',a:'She asked where I lived.',x:['do','live'],w:'No do-support in reported questions; present → past.'},
+{q:'“Don’t be late,” the teacher told us.',a:'The teacher told us not to be late.',x:['don’t','that'],w:'told + object + not to + infinitive.'},
+{q:'“I’ll help you tomorrow,” he said to her.',a:'He told her he would help her the next day.',x:['will','tomorrow'],w:'will → would, and tomorrow → the next day.'},
+{q:'“Can you swim?” she asked him.',a:'She asked him if he could swim.',x:['can','did'],w:'if + subject + could (can → could).'},
+{q:'Use “asked”: “Please sit down,” the doctor said to me.',a:'The doctor asked me to sit down.',x:['said','sat'],w:'asked + object + to-infinitive.'}]},
+{id:'r4',n:'Fix the Mistake',e:'🔍',t:'err',ins:'Tap the word that is wrong.',items:[
+{s:'She told that she was tired.',x:'told',w:'Say: “She said that…” or “She told me that…”. Tell needs an object.'},
+{s:'He asked me where did I park.',x:'did',w:'Use statement order: where I had parked.'},
+{s:'She said she will leave the next day.',x:'will',w:'will → would after a past reporting verb.'},
+{s:'He suggested to take a taxi.',x:'to',w:'suggest + -ing: He suggested taking a taxi.'},
+{s:'She asked if could I help her.',x:'could',w:'After if, use statement order: if I could help her.'},
+{s:'He denied to steal the money.',x:'to',w:'deny + -ing: He denied stealing the money.'}]},
+{id:'r5',n:'Rewrite It',e:'✏️',t:'type',ins:'Rewrite the sentence in reported speech.',items:[
+{q:'“I’m tired,” she said.',a:['She said she was tired.'],w:'am → was, and I → she.'},
+{q:'“We’ll win the match,” the captain said.',a:['The captain said they would win the match.'],w:'will → would, and we → they.'},
+{q:'“Where is the station?” he asked me.',a:['He asked me where the station was.'],w:'Statement word order, and is → was.'},
+{q:'“Did you finish the report?” my boss asked.',a:['My boss asked if I had finished the report.','My boss asked whether I had finished the report.'],w:'if / whether + past perfect.'},
+{q:'“Don’t open the door,” she told us.',a:['She told us not to open the door.'],w:'told + object + not to + infinitive.'},
+{q:'“I can’t come to the party because I’m ill,” he said.',a:['He said he couldn’t come to the party because he was ill.','He said he could not come to the party because he was ill.'],w:'can’t → couldn’t, and I’m → he was.'}]}]},
+{n:'Substitution & Ellipsis',e:'✂️',c:'#d9482b',g:SEG,acts:[
+{id:'s1',n:'What Does It Replace?',e:'🎯',t:'mc',ins:'What does the underlined word replace or mean?',items:[
+{q:'Ana wants a bigger flat, but she can’t afford *one*.',o:['a bigger flat','Ana','afford','the money'],w:'one replaces a countable noun phrase.'},
+{q:'I thought the film was dull, but my sister *didn’t*.',o:['think the film was dull','the film','my sister','but'],w:'didn’t stands for “didn’t think the film was dull”.'},
+{q:'“Do you think it will rain?” “I hope *not*.”',o:['it won’t rain','it will rain','I hope','Do you think'],w:'I hope not = I hope it won’t rain.'},
+{q:'“Is Maria coming tonight?” “I think *so*.”',o:['Maria is coming tonight','Maria isn’t coming','I think','Is Maria'],w:'so replaces the whole clause.'},
+{q:'The red shoes are lovely, but I prefer the blue *ones*.',o:['shoes','red','prefer','lovely'],w:'ones = shoes (plural countable noun).'},
+{q:'He asked me to lend him money, and I *did so* at once.',o:['lent him money','asked him','refused','spent money'],w:'did so replaces the verb phrase “lent him money”.'}]},
+{id:'s2',n:'Natural or Not?',e:'✂️',t:'mc',ins:'Choose the most natural sentence.',items:[
+{q:'',o:['She wanted to come, but she couldn’t.','She wanted to come, but she couldn’t come to it.','She wanted to come, but she couldn’t it.','She wanted come, but she couldn’t.'],w:'After a modal we can leave out the repeated verb.'},
+{q:'',o:['I’ll help if you want me to.','I’ll help if you want me.','I’ll help if you want to me.','I’ll help if you want me to help it.'],w:'After to we can drop the rest of the phrase.'},
+{q:'',o:['Tom plays the guitar and Anna the piano.','Tom plays the guitar and Anna plays the piano the.','Tom plays the guitar and Anna does the piano.','Tom plays the guitar and Anna, the piano plays.'],w:'Gapping: the repeated verb “plays” is left out.'},
+{q:'',o:['He said he would call, but he never did.','He said he would call, but he never did it.','He said he would call, but he never would call it.','He said he would call, but never he did.'],w:'did replaces “called”, so the verb is not repeated.'},
+{q:'',o:['“Are you coming?” “I might.”','“Are you coming?” “I might coming.”','“Are you coming?” “I might it.”','“Are you coming?” “I might to.”'],w:'A modal can stand alone when the meaning is clear.'},
+{q:'',o:['Sam has finished, but I haven’t.','Sam has finished, but I haven’t finished it.','Sam has finished, but I haven’t so.','Sam has finished, but I don’t.'],w:'Keep the same auxiliary: has → haven’t.'}]},
+{id:'s3',n:'Substitute Slots',e:'🧩',t:'mc',ins:'Choose the word that fills the gap.',items:[
+{q:'“Will the meeting be cancelled?” “I hope ___. I’ve prepared a presentation.”',o:['not','so','it','that'],w:'I hope not = I hope it won’t be cancelled.'},
+{q:'“Do you think he’ll win?” “I suppose ___, but it will be close.”',o:['so','not','one','such'],w:'suppose so = I suppose he’ll win.'},
+{q:'I’m having the pasta, and Dan’s having ___.',o:['the same','one','so','not'],w:'the same = the pasta.'},
+{q:'These apples look bad. Could I see some fresher ___?',o:['ones','one','those','so'],w:'Plural countable noun → ones.'},
+{q:'Visitors are asked to remove their shoes, and those who do ___ may borrow slippers.',o:['so','it','one','the same'],w:'do so (formal) replaces “remove their shoes”.'},
+{q:'He is a real expert, and as ___ he should be listened to.',o:['such','so','one','the same'],w:'as such = as an expert.'}]},
+{id:'s4',n:'Fix the Mistake',e:'🔍',t:'err',ins:'Tap the word that is wrong.',items:[
+{s:'I don’t like these shoes; show me some other one.',x:'one.',w:'Plural noun → ones: some other ones.'},
+{s:'Is it going to rain? I hope so, because I want to go to the beach.',x:'so,',w:'You want it NOT to rain, so: I hope not.'},
+{s:'She can speak French, but I can’t to.',x:'to.',w:'After can’t the verb is simply left out: but I can’t.'},
+{s:'I lost my umbrella, so I bought it.',x:'it.',w:'it = the same umbrella; use one: I bought a new one.'}]},
+{id:'s5',n:'Shorten It',e:'✏️',t:'type',ins:'Shorten the sentence with ellipsis or substitution.',items:[
+{q:'I’ll lend you the money if you need me to lend you the money.',a:['I’ll lend you the money if you need me to.'],w:'After to, the repeated verb phrase can be dropped.'},
+{q:'She likes tea and he likes coffee.',a:['She likes tea and he coffee.'],w:'Gapping: leave out the repeated verb.'},
+{q:'I don’t have a pen. Can you lend me a pen?',a:['Can you lend me one?','I don’t have a pen. Can you lend me one?'],w:'one replaces “a pen”.'},
+{q:'Mark finished first and Lucy finished second.',a:['Mark finished first and Lucy second.'],w:'Gapping: leave out the repeated verb.'},
+{q:'He said he would repair the roof, but he never repaired the roof.',a:['He said he would repair the roof, but he never did.'],w:'did replaces “repaired the roof”.'},
+{q:'“Is it going to rain tomorrow?” “I think it is going to rain tomorrow.” (Type only the reply.)',a:['I think so.'],w:'so replaces the whole clause.'}]}]}];
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function sh(a){return a.slice().sort(function(){return Math.random()-.5})}
+function nz(s){s=s.toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?;:"“”]/g,'').replace(/\s+/g,' ').trim();return s.replace(/\b(said|told (?:me|him|her|us|them|you)) that /,'$1 ')}
+var S={xp:0,st:{},sp:{}};try{var sv=JSON.parse(localStorage.getItem('gquest')||'null');if(sv)S=sv}catch(e){}
+function save(){try{localStorage.setItem('gquest',JSON.stringify(S))}catch(e){}}
+var app=$('app'),P=null,tm=null;
+function stop(){if(tm){clearInterval(tm);tm=null}document.onkeydown=null}
+function stars(u){return u.acts.reduce(function(n,a){return n+(S.st[a.id]||0)},0)}
+function home(){stop();var h='<h1>Grammar Quest</h1><p class="sub">Practise Reported Speech, and Substitution and Ellipsis.</p><div class="xpl">XP '+S.xp+' · Level '+(1+Math.floor(S.xp/100))+'</div><div class="bar"><i style="width:'+(S.xp%100)+'%"></i></div>';
+  U.forEach(function(u,i){h+='<button class="unit" style="--c:'+u.c+'" data-u="'+i+'"><span>'+u.e+'</span><b>'+u.n+'</b><small>'+stars(u)+' / '+u.acts.length*3+' stars · 5 exercises + speed round</small></button>'});
+  app.innerHTML=h;Array.prototype.forEach.call(app.querySelectorAll('.unit'),function(b){b.onclick=function(){unit(+b.dataset.u)}})}
+function unit(i){stop();var u=U[i],h='<div class="top"><button class="b sm" id="hm">⬅ Home</button><span>'+u.e+' '+u.n+'</span></div><details open><summary>📘 Quick guide</summary>'+u.g+'</details><h2>Exercises</h2><div class="grid">';
+  u.acts.forEach(function(a,k){var s=S.st[a.id]||0;h+='<button class="act" style="--c:'+u.c+'" data-a="'+k+'"><b>'+a.e+' '+a.n+'</b><small>'+esc(a.ins)+'</small><span class="st">'+'⭐'.repeat(s)+'☆'.repeat(3-s)+'</span></button>'});
+  h+='<button class="act" style="--c:'+u.c+'" data-a="9"><b>⏱ Speed Round</b><small>60 seconds of multiple choice. Best: '+(S.sp[i]||0)+'</small></button></div>';
+  app.innerHTML=h;$('hm').onclick=home;Array.prototype.forEach.call(app.querySelectorAll('.act'),function(b){b.onclick=function(){+b.dataset.a===9?speed(i):play(i,+b.dataset.a)}})}
+function hearts(){return '❤️'.repeat(P.h)+'🖤'.repeat(3-P.h)}
+function play(ui,ai){stop();var u=U[ui],A=u.acts[ai];P={ui:ui,ai:ai,A:A,u:u,items:sh(A.items).slice(0,8),i:0,h:3,ok:0,lock:false};item()}
+function item(){var A=P.A,it=P.items[P.i],t=A.t;P.lock=false;
+  var h='<div class="top"><button class="b sm" id="hm">⬅ Back</button><span>'+(P.i+1)+' / '+P.items.length+'</span><span id="hr">'+hearts()+'</span></div><div class="ins" style="--c:'+P.u.c+'">'+esc(A.ins)+'</div><div class="card">';
+  if(t==='mc')h+=(it.q?'<p class="q">'+esc(it.q).replace(/\*(.+?)\*/g,'<u>$1</u>')+'</p>':'<p class="q">Which one is correct?</p>')+'</div><div class="opts" id="op"></div>';
+  else if(t==='tiles')h+='<p class="q">'+esc(it.q)+'</p><div class="built" id="bt" aria-label="Your sentence"></div><div class="tiles" id="tl"></div><button class="b sm" id="un">⌫ Undo</button> <button class="b go sm" id="ck">Check</button></div>';
+  else if(t==='type')h+='<p class="q">'+esc(it.q)+'</p><input type="text" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"><button class="b go sm" id="ck">Check</button></div>';
+  else h+='<div class="tk" id="tk"></div></div>';
+  app.innerHTML=h+'<div id="fb"></div>';$('hm').onclick=function(){unit(P.ui)};
+  if(t==='mc'){var c=it.o[0];sh(it.o).forEach(function(o){var b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=function(){if(P.lock)return;b.classList.add(o===c?'ok':'no');Array.prototype.forEach.call($('op').children,function(x){x.disabled=true;if(x.textContent===c)x.classList.add('ok')});ans(o===c,c)};$('op').appendChild(b)})}
+  else if(t==='tiles'){var bt=[],bs=[],words=sh(it.a.split(' ').concat(it.x));words.forEach(function(w){var b=document.createElement('button');b.className='t';b.textContent=w;b.onclick=function(){if(P.lock)return;b.disabled=true;bt.push(w);bs.push(b);$('bt').textContent=bt.join(' ')};$('tl').appendChild(b)});
+    $('un').onclick=function(){if(P.lock||!bt.length)return;bt.pop();bs.pop().disabled=false;$('bt').textContent=bt.join(' ')};
+    $('ck').onclick=function(){if(P.lock||!bt.length)return;ans(bt.join(' ')===it.a,it.a)}}
+  else if(t==='type'){var go=function(){if(P.lock)return;var v=$('in').value;if(!v.trim())return;$('in').disabled=true;ans(it.a.some(function(a){return nz(a)===nz(v)}),it.a[0])};$('ck').onclick=go;$('in').onkeydown=function(e){if(e.key==='Enter')go()};$('in').focus()}
+  else it.s.split(' ').forEach(function(w){var b=document.createElement('button');b.className='t';b.textContent=w;b.onclick=function(){if(P.lock)return;var ok=w===it.x;b.classList.add('opt',ok?'ok':'no');Array.prototype.forEach.call($('tk').children,function(x){x.disabled=true});ans(ok,it.s.replace(it.x,'['+it.x.replace(/[.,]$/,'')+']'),1)};$('tk').appendChild(b)})}
+function ans(ok,a,tok){var it=P.items[P.i];P.lock=true;if(ok){P.ok++;S.xp+=10}else P.h--;save();$('hr').textContent=hearts();
+  $('fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'✅ Correct!':'❌ Not quite.')+'</b> '+(ok?'':(tok?'The mistake is in:':'Answer:')+' <b>'+esc(a)+'</b>. ')+esc(it.w)+'</div><button class="b go" id="nx">'+(P.h<=0||P.i+1>=P.items.length?'See result':'Next ▶')+'</button>';
+  $('nx').onclick=nx;$('nx').focus();document.onkeydown=function(e){if(e.key==='Enter'&&P.lock){e.preventDefault();nx()}}}
+function nx(){document.onkeydown=null;P.i++;if(P.h<=0||P.i>=P.items.length)finish();else item()}
+function finish(){var s=P.h<=0?0:P.h;if(s>(S.st[P.A.id]||0)){S.st[P.A.id]=s;save()}
+  var nxt=U[P.ui].acts[P.ai+1];app.innerHTML='<div class="center"><p class="sub">'+esc(P.A.n)+'</p><p class="big">'+(s?'⭐'.repeat(s):'💤')+'</p><h2>'+(s?(s===3?'Perfect!':'Well done!'):'Out of hearts')+'</h2><p>'+P.ok+' / '+P.items.length+' correct'+(s?'':'. Read the quick guide and try again!')+'</p><p><button class="b go" id="ag">↻ Try again</button> '+(nxt&&s?'<button class="b" id="nn">Next exercise ▶</button> ':'')+'<button class="b" id="un">Back to unit</button></p></div>';
+  $('ag').onclick=function(){play(P.ui,P.ai)};if($('nn'))$('nn').onclick=function(){play(P.ui,P.ai+1)};$('un').onclick=function(){unit(P.ui)}}
+function speed(ui){stop();var u=U[ui],pool=[];u.acts.forEach(function(a){if(a.t==='mc')a.items.forEach(function(it){pool.push({it:it,ins:a.ins})})});
+  var q=sh(pool),i=0,sc=0,st=0,end=Date.now()+60000,lock=false,over=false;
+  app.innerHTML='<div class="top"><button class="b sm" id="hm">⬅ Back</button><span id="hud"></span></div><div class="tmr" style="--c:'+u.c+'"><i id="tb"></i></div><div class="ins" id="si" style="--c:'+u.c+'"></div><div class="card" id="sq"></div><div class="opts" id="op"></div><div id="fb"></div>';$('hm').onclick=function(){unit(ui)};
+  function nq(){lock=false;$('fb').innerHTML='';if(i>=q.length){q=sh(pool);i=0}var p=q[i++],it=p.it,c=it.o[0];$('si').textContent=p.ins;$('sq').innerHTML='<p class="q">'+(it.q?esc(it.q).replace(/\*(.+?)\*/g,'<u>$1</u>'):'Which one is correct?')+'</p>';$('op').innerHTML='';
+    sh(it.o).forEach(function(o){var b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=function(){if(lock||over)return;lock=true;var ok=o===c;b.classList.add(ok?'ok':'no');Array.prototype.forEach.call($('op').children,function(x){x.disabled=true;if(x.textContent===c)x.classList.add('ok')});
+      if(ok){sc+=10+Math.min(st,5)*2;st++}else{st=0;$('fb').innerHTML='<div class="fb no">'+esc(it.w)+'</div>'}hud();setTimeout(function(){if(!over)nq()},ok?350:1800)};$('op').appendChild(b)})}
+  function hud(){$('hud').textContent='Score '+sc+' · 🔥 '+st}
+  hud();nq();tm=setInterval(function(){var l=end-Date.now();$('tb').style.width=Math.max(0,l/600)+'%';if(l<=0){over=true;stop();var b=S.sp[ui]||0,nb=sc>b;if(nb){S.sp[ui]=sc;save()}S.xp+=Math.floor(sc/5);save();
+    app.innerHTML='<div class="center"><p class="sub">Speed Round</p><p class="big">'+sc+' pts</p><h2>'+(nb?'🏆 New best score!':'Best: '+b)+'</h2><p><button class="b go" id="ag">↻ Again</button> <button class="b" id="un">Back to unit</button></p></div>';$('ag').onclick=function(){speed(ui)};$('un').onclick=function(){unit(ui)}}},150)}
+home();
+</script>
+</body>
+</html>
