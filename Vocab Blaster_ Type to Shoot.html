@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vocab Blaster: Type to Shoot</title>
+<meta name="claude:search" content="Vocab Blaster is a typing shooter for English learners. Alien enemies fall from the top of the screen carrying either a vocabulary word or its meaning (Quantity and Money topic words). Students type the word to blast each enemy with a laser. Enemies spawn faster and fall faster as the score climbs. Combos, five lives, levels and a review list of missed words. Retro space arcade look.">
+<style>
+:root{--bg:#eef0fb;--pan:#fff;--ink:#14183a;--mute:#5a6088;--gold:#ffc233;--teal:#17c3a5;--line:#c9cfee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0d26;--pan:#161b4a;--ink:#fff;--mute:#aeb4e6;--line:#343b82;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0d26;--pan:#161b4a;--ink:#fff;--mute:#aeb4e6;--line:#343b82;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "Trebuchet MS","Segoe UI",Verdana,sans-serif}
+#app{max-width:900px;margin:0 auto;padding:14px 14px 50px}
+h1{font:800 clamp(2.2rem,8vw,3.4rem)/1 "Trebuchet MS",sans-serif;margin:.1em 0 .2em;letter-spacing:-.02em}
+h2{margin:.3em 0}
+.sub{color:var(--mute);margin:0 0 12px}
+button{font:inherit;color:var(--ink);cursor:pointer}
+.b{border:3px solid var(--ink);background:var(--pan);border-radius:14px;padding:10px 20px;font-weight:700;box-shadow:0 4px 0 var(--ink)}
+.b:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.b.go{background:var(--gold);color:#14183a}.b.sm{padding:4px 12px;font-size:.95rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.chip{border:3px solid var(--line);background:var(--pan);border-radius:99px;padding:6px 18px;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label.l{display:block;font-weight:700;margin-top:8px}
+.rules{background:var(--pan);border:3px solid var(--line);border-radius:16px;padding:8px 18px;margin:8px 0 16px}.rules p{margin:.3em 0}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;margin-bottom:8px}
+#cv{display:block;width:100%;height:auto;aspect-ratio:800/520;border:3px solid var(--ink);border-radius:16px;background:#070b24;touch-action:manipulation}
+#inp{width:100%;font:700 1.5rem ui-monospace,Consolas,monospace;text-align:center;padding:12px;margin-top:10px;border:3px solid var(--ink);border-radius:14px;background:var(--pan);color:var(--ink)}
+.end{text-align:center}.big{font-size:3.2rem;margin:.1em 0;line-height:1.1}
+.miss{list-style:none;padding:0;text-align:left}.miss li{border-top:1px solid var(--line);padding:8px 0}
+:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app">
+<section id="setup">
+  <h1>Vocab Blaster 👾</h1>
+  <p class="sub">Type the words to blast the aliens before they land. The more you score, the faster they come!</p>
+  <label class="l">What do the aliens show?</label>
+  <div class="row" id="c-mode"></div>
+  <label class="l">Topic</label>
+  <div class="row" id="c-topic"></div>
+  <div class="rules"><p>⌨️ Type the word. Wrong letters are blocked and break your combo.</p><p>⭐ Points = letters × 10, multiplied by your combo (up to ×4).</p><p>❤️ You have 5 lives. An alien that lands costs one life.</p></div>
+  <button class="b go" id="start">🚀 Start mission</button>
+</section>
+<section id="play" hidden>
+  <div class="hud"><span id="hs">Score 0</span><span id="hl">Level 1</span><span id="hc">Combo ×1</span><span id="hh"></span><span><button class="b sm" id="pz" aria-label="Pause">⏸</button> <button class="b sm" id="mu" aria-label="Sound">🔔</button></span></div>
+  <canvas id="cv" width="800" height="520" aria-label="Game screen"></canvas>
+  <input id="inp" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Type here…" aria-label="Type the word">
+</section>
+<section id="end" hidden></section>
+</div>
+<script>
+var Q=`abundant|adj|existing in very large amounts|Fish are ___ in these waters, so fishermen rarely go home empty-handed.
+ample|adj|more than enough|We have ___ time before the train leaves.
+area|n|the size of a flat surface, in square units|The ___ of the room is twenty square metres.
+average|n,adj|the typical amount, found by adding numbers and dividing|The ___ age of the class is fifteen.
+batch|v,n|a group of things made or dealt with together|The baker took a ___ of bread out of the oven.
+bulk|n|the main or largest part of something|The ___ of the budget goes on salaries.
+considerable|adj|fairly large; worth noticing|She spent a ___ amount of time on the project.
+countless|adj|too many to count|There are ___ stars in the sky.
+dimension|n|a measurement such as length, width or height|Measure each ___ of the box: length, width and height.
+diminish|v|to become or make smaller or less|Her enthusiasm will ___ if the work stays boring.
+equation|n|a statement that two mathematical expressions are equal|Solve the ___: 2x + 3 = 11.
+equidistant|adj|the same distance from two or more places|The café is ___ from both stations.
+expand|v|to become bigger|The company plans to ___ into new markets.
+extent|n|how large or serious something is|Nobody knows the full ___ of the damage.
+finite|adj|having a limit; not infinite|Oil is a ___ resource, so it will run out one day.
+force|v,n|physical strength or power that moves or changes things|Gravity is the ___ that pulls objects towards the Earth.
+fraction|n|a part of a whole number, such as ½|Three quarters is a ___ of the whole.
+heap|v,n|a large untidy pile|There was a ___ of dirty clothes on the floor.
+imbalance|n|a situation where things are not equal or fair|There is a gender ___ in the team: nine men and one woman.
+immense|adj|extremely large|The blue whale is an ___ animal.
+intensity|n|the strength or force of something|The ___ of the storm increased overnight.
+magnitude|n|the great size or importance of something|Nobody understood the ___ of the problem.
+major|adj|very large or important|A ___ road runs through the city centre.
+mass|n|a large amount or number of something|A ___ of dark clouds was gathering.
+meagre|adj|very small in amount and not enough|He lived on a ___ salary.
+minor|adj|small and not very important|It’s only a ___ problem, so don’t worry.
+minute|adj|extremely small (say my-NYOOT)|The scientist found ___ traces of dust.
+multiple|n,adj|a number that another number divides into exactly|Twelve is a ___ of three.
+proportion|n|a part of a whole; the relationship between amounts|A large ___ of students walk to school.
+quantify|v|to measure something or express it as a number|It is hard to ___ the benefits of friendship.
+rate|v,n|the speed or frequency at which something happens|The unemployment ___ fell last month.
+ratio|n|the relationship between two amounts, such as 2:1|The ___ of boys to girls is three to two.
+ration|v,n|a limited share of food or supplies|During the war, each family got a weekly ___ of sugar.
+shrink|v|to become smaller|Wool jumpers can ___ in a hot wash.
+sufficient|adj|enough|Do we have ___ food for ten people?
+sum|n|an amount of money; the total of numbers added|She paid a large ___ for the painting.
+uneven|adj|not flat, equal or regular|The path was ___, so we walked slowly.
+vast|adj|extremely large in area or amount|The desert is a ___ area of sand.
+volume|n|the amount of space inside something|The ___ of this bottle is one litre.
+widespread|adj|found or happening in many places|There is ___ concern about pollution.`;
+var M=`benefit|v,n|money paid by the state to people who need help|Citizens in need receive a state ___ each month.
+compensation|n|money paid to someone for loss or injury|The airline paid passengers ___ for the cancelled flight.
+damages|n|money a court orders someone to pay for harm done|The newspaper had to pay £50,000 in ___.
+debt|n|money that you owe|He is working two jobs to pay off his ___.
+deduct|v|to take an amount away from a total|The company will ___ tax from your salary.
+deposit|v,n|to put money into a bank account|I need to ___ my wages into my account.
+direct debit|n phr|an arrangement letting a company take money from your account regularly|I pay my phone bill by ___.
+dividend|n|a share of a company’s profit paid to its shareholders|Shareholders received a ___ of 5%.
+down payment|n phr|the first part of the price, paid when buying something expensive|They saved for years for a ___ on a house.
+finance|v,n|to provide the money for something|A bank agreed to ___ the new building.
+insurance|n|an agreement to pay for loss or damage in return for regular payments|Car ___ is compulsory in many countries.
+interest|n|money paid for borrowing, or earned on savings|The bank pays 2% ___ on savings.
+investment|n|money put into a business or property to make a profit|Buying property can be a good ___.
+lump sum|n phr|one large payment instead of small regular ones|He retired and received a ___ of £50,000.
+mortgage|n|a loan from a bank to buy a home|They took out a 25-year ___.
+overdraft|n|money you owe the bank after spending more than you have|I’m £200 in ___ until payday.
+pension|n|regular money paid to people after they retire|My grandfather lives on a small state ___.
+share|n|one equal part of a company that you can buy|She bought a ___ in the company.
+speculate|v|to buy things hoping prices will rise, accepting the risk of loss|Some investors ___ on the stock market to get rich quickly.
+withdraw|v|to take money out of a bank account|You can ___ cash from any cash machine.`;
+function parse(s,t){return s.split('\n').map(function(l){var a=l.split('|');return {w:a[0],p:a[1],d:a[2],t:t}})}
+var ALL=parse(Q,'q').concat(parse(M,'m'));
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function sh(a){return a.slice().sort(function(){return Math.random()-.5})}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+var C={mode:'m',topic:'b',best:{}};
+try{var sv=JSON.parse(localStorage.getItem('blaster')||'null');if(sv)C=sv}catch(e){}
+function save(){try{localStorage.setItem('blaster',JSON.stringify(C))}catch(e){}}
+var ac,mute=false;function beep(f,d,t){if(mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.value=.06;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+var W=800,H=520,cv=$('cv'),cx=cv.getContext('2d'),inp=$('inp'),g=null,raf=0,last=0,LANES=[100,300,500,700],LINE=H-70;
+(function(){var r=window.devicePixelRatio||1;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)})();
+function chips(id,key,vals){$(id).innerHTML=vals.map(function(v){return '<button class="chip" data-v="'+v[0]+'" aria-pressed="'+(C[key]===v[0])+'">'+v[1]+'</button>'}).join('');Array.prototype.forEach.call($(id).children,function(b){b.onclick=function(){C[key]=b.dataset.v;save();menu()}})}
+function menu(){cancelAnimationFrame(raf);g=null;$('setup').hidden=false;$('play').hidden=true;$('end').hidden=true;
+  chips('c-mode','mode',[['m','Meaning → type the word (harder)'],['w','Word → type it (warm-up)']]);chips('c-topic','topic',[['b','Both topics'],['q','Quantity'],['m','Money']])}
+function pool(){return ALL.filter(function(x){return C.topic==='b'||x.t===C.topic})}
+function start(){var stars=[];for(var i=0;i<70;i++)stars.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()*1.6+.4});
+  g={score:0,lvl:1,lives:5,combo:0,kills:0,ok:0,bad:0,miss:[],en:[],q:[],spawn:1,beams:[],parts:[],txt:[],stars:stars,sx:W/2,buf:'',flash:0,ban:0,paused:false,over:false};
+  $('setup').hidden=true;$('end').hidden=true;$('play').hidden=false;inp.value='';inp.focus();last=performance.now();raf=requestAnimationFrame(loop)}
+function wrapText(t,mw){var ws=t.split(' '),L=[],c='';ws.forEach(function(w){var n=c?c+' '+w:w;if(cx.measureText(n).width>mw&&c){L.push(c);c=w}else c=n});L.push(c);return L}
+function spawn(){var free=LANES.map(function(x,i){return i}).filter(function(i){return !g.en.some(function(e){return e.lane===i&&e.y<130})});if(!free.length)return false;
+  var w=null,tries=0;while(tries++<40){if(!g.q.length)g.q=sh(pool());w=g.q.pop();if(!g.en.some(function(e){return e.w===w}))break}
+  var lane=free[Math.floor(Math.random()*free.length)],e={w:w,lane:lane,x:LANES[lane],y:-60};
+  cx.font='13px "Trebuchet MS",sans-serif';e.L=C.mode==='m'?wrapText(cap(w.d),166):[];e.bh=C.mode==='m'?e.L.length*16+34:36;g.en.push(e);return true}
+function bump(e,t){}
+function match(e){return g.buf&&e.w.w.indexOf(g.buf)===0}
+function kill(e){var mult=1+Math.min(3,Math.floor(g.combo/5)),pts=e.w.w.length*10*mult,oldL=g.lvl;g.combo++;g.kills++;g.score+=pts;g.lvl=1+Math.floor(g.score/250);
+  g.beams.push({x1:g.sx,y1:H-50,x2:e.x,y2:e.y+20,t:.18});g.sx=e.x;g.txt.push({x:e.x,y:e.y,s:'+'+pts,t:1});
+  for(var i=0;i<16;i++)g.parts.push({x:e.x,y:e.y+30,vx:(Math.random()-.5)*300,vy:(Math.random()-.5)*300,t:.6});
+  g.en.splice(g.en.indexOf(e),1);beep(520+Math.min(g.combo,10)*40,.1);if(g.lvl>oldL){g.ban=1.6;beep(880,.25)}}
+inp.oninput=function(){if(!g||g.paused||g.over){inp.value='';return}
+  var v=inp.value.toLowerCase().replace(/^\s+/,''),prev=g.buf;if(v.length<prev.length){g.buf=v;inp.value=v;return}
+  var hit=g.en.filter(function(e){return e.w.w.indexOf(v)===0});
+  if(!hit.length){g.bad++;g.combo=0;g.flash=.25;beep(130,.1,'square');inp.value=prev;return}
+  g.ok++;g.buf=v;var d=hit.filter(function(e){return e.w.w===v})[0];if(d){kill(d);g.buf='';inp.value=''}else inp.value=v};
+function update(dt){var s=g,spd=Math.min(95,28+s.lvl*5),gap=Math.max(.45,2.4*Math.pow(.88,s.lvl-1));
+  s.spawn-=dt;if(s.spawn<=0){if(spawn())s.spawn=gap;else s.spawn=.2}
+  s.en.slice().forEach(function(e){e.y+=spd*dt;if(e.y+30+e.bh>=LINE){s.en.splice(s.en.indexOf(e),1);s.lives--;s.combo=0;s.flash=.5;s.miss.push(e.w);beep(110,.3,'sawtooth');if(s.lives<=0)over()}});
+  if(s.buf&&!s.en.some(match)){s.buf='';inp.value=''}
+  s.stars.forEach(function(t){t.y+=(20+s.lvl*4)*t.s*dt;if(t.y>H){t.y=0;t.x=Math.random()*W}});
+  s.beams.forEach(function(b){b.t-=dt});s.beams=s.beams.filter(function(b){return b.t>0});
+  s.parts.forEach(function(p){p.x+=p.vx*dt;p.y+=p.vy*dt;p.t-=dt});s.parts=s.parts.filter(function(p){return p.t>0});
+  s.txt.forEach(function(t){t.y-=40*dt;t.t-=dt});s.txt=s.txt.filter(function(t){return t.t>0});
+  s.flash=Math.max(0,s.flash-dt);s.ban=Math.max(0,s.ban-dt);
+  $('hs').textContent='Score '+s.score;$('hl').textContent='Level '+s.lvl;$('hc').textContent='Combo ×'+(1+Math.min(3,Math.floor(s.combo/5)))+' ('+s.combo+')';$('hh').textContent='❤️'.repeat(Math.max(0,s.lives))+'🖤'.repeat(Math.max(0,5-s.lives))}
+function rr(x,y,w,h,r){cx.beginPath();if(cx.roundRect)cx.roundRect(x,y,w,h,r);else cx.rect(x,y,w,h)}
+function draw(){var s=g,i;var gr=cx.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#070b24');gr.addColorStop(1,'#241657');cx.fillStyle=gr;cx.fillRect(0,0,W,H);
+  cx.fillStyle='#fff';s.stars.forEach(function(t){cx.globalAlpha=.3+t.s/3;cx.fillRect(t.x,t.y,t.s,t.s)});cx.globalAlpha=1;
+  cx.strokeStyle='#ff5b6e';cx.setLineDash([10,8]);cx.lineWidth=2;cx.beginPath();cx.moveTo(0,LINE);cx.lineTo(W,LINE);cx.stroke();cx.setLineDash([]);
+  s.en.forEach(function(e){var m=match(e),dim=s.buf&&!m;cx.globalAlpha=dim?.4:1;cx.textAlign='center';cx.font='28px serif';cx.fillText('👾',e.x,e.y+24);
+    var bw=C.mode==='m'?180:Math.max(120,e.w.w.length*13+30),bx=e.x-bw/2,by=e.y+32;rr(bx,by,bw,e.bh,10);cx.fillStyle='rgba(15,20,60,.92)';cx.fill();cx.lineWidth=m?3:1.5;cx.strokeStyle=m?'#ffc233':'#6b74d6';cx.stroke();
+    var ty=by+22;if(C.mode==='m'){cx.font='13px "Trebuchet MS",sans-serif';cx.fillStyle='#cfd4ff';e.L.forEach(function(l,k){cx.fillText(l,e.x,by+17+k*16)});ty=by+e.L.length*16+22}
+    var ch=e.w.w.split(''),n=m?g.buf.length:0,arr=ch.map(function(c,k){return C.mode==='w'||k<n?c:(c===' '?'·':(k===0?c:'_'))}),sep=C.mode==='m'?' ':'',a=arr.slice(0,n).join(sep),b=arr.slice(n).join(sep);
+    cx.font='bold 17px ui-monospace,Consolas,monospace';cx.textAlign='left';var tw=cx.measureText(arr.join(sep)).width,x0=e.x-tw/2;cx.fillStyle='#ffc233';cx.fillText(a,x0,ty);cx.fillStyle='#fff';cx.fillText(b,x0+(a?cx.measureText(a+sep).width:0),ty);cx.textAlign='center';cx.globalAlpha=1});
+  s.beams.forEach(function(b){cx.strokeStyle='rgba(120,255,230,'+(b.t/.18)+')';cx.lineWidth=4;cx.beginPath();cx.moveTo(b.x1,b.y1);cx.lineTo(b.x2,b.y2);cx.stroke()});
+  s.parts.forEach(function(p){cx.fillStyle='rgba(255,194,51,'+(p.t/.6)+')';cx.fillRect(p.x,p.y,4,4)});
+  cx.textAlign='center';cx.font='bold 20px "Trebuchet MS",sans-serif';s.txt.forEach(function(t){cx.fillStyle='rgba(255,255,255,'+t.t+')';cx.fillText(t.s,t.x,t.y)});
+  cx.fillStyle='#17c3a5';cx.beginPath();cx.moveTo(s.sx-20,H-14);cx.lineTo(s.sx,H-54);cx.lineTo(s.sx+20,H-14);cx.closePath();cx.fill();cx.fillStyle='#ffc233';cx.fillRect(s.sx-6,H-14,12,4+Math.random()*8);
+  if(s.ban>0){cx.globalAlpha=Math.min(1,s.ban);cx.font='bold 44px "Trebuchet MS",sans-serif';cx.fillStyle='#ffc233';cx.fillText('LEVEL '+s.lvl+'  •  FASTER!',W/2,H/2);cx.globalAlpha=1}
+  if(s.flash>0){cx.fillStyle='rgba(255,60,80,'+Math.min(.35,s.flash)+')';cx.fillRect(0,0,W,H)}
+  if(s.paused){cx.fillStyle='rgba(0,0,20,.7)';cx.fillRect(0,0,W,H);cx.fillStyle='#fff';cx.font='bold 40px "Trebuchet MS",sans-serif';cx.fillText('Paused',W/2,H/2)}}
+function loop(t){if(!g)return;var dt=Math.min(.05,(t-last)/1000);last=t;if(!g.paused&&!g.over)update(dt);if(g){draw();if(!g.over)raf=requestAnimationFrame(loop)}}
+function pause(p){if(!g||g.over)return;g.paused=p===undefined?!g.paused:p;$('pz').textContent=g.paused?'▶':'⏸';if(!g.paused)inp.focus();last=performance.now()}
+function over(){g.over=true;var k=C.mode+C.topic,b=C.best[k]||0,nb=g.score>b;if(nb){C.best[k]=g.score;save()}
+  var acc=g.ok+g.bad?Math.round(g.ok/(g.ok+g.bad)*100):0,u=[];g.miss.forEach(function(w){if(u.indexOf(w)<0)u.push(w)});
+  var h='<div class="end"><p class="sub">Mission over</p><p class="big">Score '+g.score+'</p><p><b>'+(nb?'🏆 New best score!':'Best: '+b)+'</b></p><p>Level '+g.lvl+' · '+g.kills+' aliens blasted · '+acc+'% typing accuracy</p></div>';
+  if(u.length){h+='<h2>Words that got through</h2><ul class="miss">';u.forEach(function(w){h+='<li><b>'+esc(w.w)+'</b> ('+esc(w.p)+'): '+esc(w.d)+'</li>'});h+='</ul>'}else h+='<p class="sub" style="text-align:center">Perfect defence! No aliens landed. 🌟</p>';
+  h+='<p style="text-align:center"><button class="b go" id="ag">↻ Play again</button> <button class="b" id="mn">⚙ Settings</button></p>';
+  setTimeout(function(){$('play').hidden=true;$('end').hidden=false;$('end').innerHTML=h;$('ag').onclick=start;$('mn').onclick=menu;inp.blur()},700)}
+$('start').onclick=start;$('pz').onclick=function(){pause()};$('mu').onclick=function(){mute=!mute;$('mu').textContent=mute?'🔕':'🔔'};
+cv.onclick=function(){if(g&&!g.over){if(g.paused)pause(false);inp.focus()}};
+document.addEventListener('visibilitychange',function(){if(document.hidden)pause(true)});
+menu();
+</script>
+</body>
+</html>
