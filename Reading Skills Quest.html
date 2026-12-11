@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reading Skills Quest</title>
+<meta name="claude:search" content="Reading Skills Quest is a game-based practice site for English learners with four lessons: Compare and Contrast (Venn sorting, signal words), Taking Notes with the 5 Ws (who, what, when, where, why, how), Sense Verbs plus Adjectives (looks, sounds, smells, tastes, feels), and Making Connections with KWL charts (what I know, want to know, learned). Hearts, stars, XP, read-aloud button, speed round and printable-style organisers.">
+<style>
+:root{--bg:#f6f9ff;--pan:#fff;--ink:#1d2548;--mute:#5f6a8f;--line:#d3dcf0;--gold:#ffc233;--ok:#d4f2e2;--no:#fbdad5;--okb:#12915a;--nob:#d33f2b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10152f;--pan:#1b2350;--ink:#f2f4ff;--mute:#b3bce3;--line:#323d78;--ok:#0f4631;--no:#5a2625;--okb:#3ddc97;--nob:#ff7b6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10152f;--pan:#1b2350;--ink:#f2f4ff;--mute:#b3bce3;--line:#323d78;--ok:#0f4631;--no:#5a2625;--okb:#3ddc97;--nob:#ff7b6b;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 "Trebuchet MS","Segoe UI",Verdana,sans-serif}
+#app{max-width:800px;margin:0 auto;padding:16px 16px 60px}
+h1{font-size:clamp(2.1rem,8vw,3.1rem);line-height:1.05;margin:.1em 0 .2em;letter-spacing:-.02em}
+h2{margin:.3em 0}.sub{color:var(--mute);margin:0 0 12px}
+button,select,textarea,input{font:inherit;color:var(--ink)}button{cursor:pointer}
+.b{border:3px solid var(--ink);background:var(--pan);border-radius:14px;padding:9px 18px;font-weight:700;box-shadow:0 4px 0 var(--ink)}
+.b:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}.b.go{background:var(--gold);color:#1d2548}.b.sm{padding:4px 12px;font-size:.95rem}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 16px}.bar i{display:block;height:100%;background:var(--gold)}
+.cb,.act{display:block;width:100%;text-align:left;background:var(--pan);border:3px solid var(--ink);border-left:14px solid var(--c);border-radius:18px;padding:12px 16px;margin-bottom:12px;box-shadow:0 5px 0 var(--ink)}
+.cb:active,.act:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.cb b{font-size:1.3rem}.cb .e{font-size:2rem;margin-right:8px}.cb small,.act small{display:block;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.grid .act{margin:0}.act .st{letter-spacing:2px}
+details{background:var(--pan);border:3px solid var(--line);border-radius:16px;padding:6px 16px;margin:10px 0 18px}summary{font-weight:700;cursor:pointer;padding:6px 0}details p{margin:.5em 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-weight:700}
+.ins{background:var(--c);color:#fff;border-radius:14px;padding:8px 14px;font-weight:700;margin-bottom:12px}
+.card{background:var(--pan);border:3px solid var(--ink);border-radius:18px;padding:14px 18px;margin-bottom:12px}
+.q{font-size:1.3rem;margin:.1em 0 .4em}
+.pass{background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px;font-size:1.05rem}
+.opts{display:grid;gap:10px}.opts.five{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.opt{text-align:left;border:3px solid var(--ink);background:var(--pan);border-radius:14px;padding:11px 14px;font-weight:700;font-size:1.05rem;box-shadow:0 3px 0 var(--ink)}
+.opt.ok,.m.ok{background:var(--ok);border-color:var(--okb)}.opt.no{background:var(--no);border-color:var(--nob)}.opt:disabled{cursor:default}
+.built{min-height:56px;border:3px dashed var(--line);border-radius:14px;padding:8px;margin:10px 0;white-space:pre-wrap;font-weight:700}
+.tiles{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.tiles.col{flex-direction:column}
+.t{border:3px solid var(--ink);background:var(--pan);border-radius:12px;padding:6px 14px;font-weight:700;box-shadow:0 3px 0 var(--ink);text-align:left}.t:disabled{opacity:.3}
+.tk{display:flex;gap:6px;flex-wrap:wrap}.tk .t.ok{background:var(--ok);border-color:var(--okb)}.tk .t.no{background:var(--no);border-color:var(--nob)}.tk .t:disabled{opacity:1}
+.row{display:grid;grid-template-columns:5.5rem 1fr;gap:8px;align-items:center;margin:8px 0}.row b{font-size:1.1rem}
+select{width:100%;padding:8px;border:3px solid var(--ink);border-radius:12px;background:var(--pan);font-weight:600}select.ok{background:var(--ok);border-color:var(--okb)}select.no{background:var(--no);border-color:var(--nob)}
+textarea,input[type=text]{width:100%;border:3px solid var(--ink);border-radius:12px;padding:8px;background:var(--pan)}textarea{min-height:90px;resize:vertical}
+.fb{border-radius:14px;padding:10px 14px;margin:12px 0;white-space:pre-line}.fb.ok{background:var(--ok)}.fb.no{background:var(--no)}
+.center{text-align:center}.big{font-size:3rem;margin:.1em 0}
+.tmr{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:12px}.tmr i{display:block;height:100%;width:100%;background:var(--c)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.chip{border:3px solid var(--line);background:var(--pan);border-radius:99px;padding:5px 16px;font-weight:700}.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.org{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.org label{font-weight:700}
+:focus-visible{outline:4px solid var(--nob);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+function sh(a){return a.slice().sort(function(){return Math.random()-.5})}
+function SO(bins,arr){return {bins:bins,items:arr.map(function(x){return {q:x[0],a:x[1],o:bins,fix:1,w:x[2]||'It belongs in “'+bins[x[1]]+'”.'}})}}
+var SV=['looks','sounds','smells','tastes','feels'];
+function WH(q,c){return {q:q,o:[c].concat(sh(SV.filter(function(s){return s!==c})).slice(0,3)),w:'The sense verb “'+c+'” matches the sense we use here.'}}
+function QW(q,c){return {q:q,o:[c].concat(sh(['Who','What','When','Where','Why','How'].filter(function(s){return s!==c})).slice(0,3)),w:c+' asks the question this answer gives.'}}
+var s1=SO(['Only cats','Both','Only dogs'],[['Purrs',0],['Barks',2],['Has four legs',1],['Is often a pet',1],['Climbs trees very well',0],['Is usually walked on a leash',2],['Has fur',1],['Chases mice',0],['Is a mammal',1]]);
+var s2=SO(['Same (compare)','Different (contrast)'],[['both',0],['also',0],['too',0],['alike',0],['similarly',0],['like',0],['but',1],['however',1],['unlike',1],['whereas',1],['while',1],['on the other hand',1]]);
+var s3=SO(['Who','What','When','Where','Why'],[['Sokha and Dara',0],['The village chief',0],['planted a garden',1],['won the race',1],['last Saturday morning',2],['at 8 o’clock',2],['behind the school',3],['in the river',3],['because they wanted fresh vegetables',4],['to help the class',4]]);
+var s4=SO(['👀 Look','👂 Sound','👃 Smell','👅 Taste','✋ Feel'],[['bright',0],['colourful',0],['shiny',0],['loud',1],['quiet',1],['noisy',1],['fragrant',2],['smelly',2],['sweet',3],['sour',3],['salty',3],['soft',4],['rough',4],['smooth',4]]);
+var s5=SO(['K · I Know','W · I Want to know','L · I Learned'],[['I already know that frogs live near water.',0],['I wonder how long frogs live.',1],['I learned that tadpoles grow into frogs.',2],['I want to find out why frogs croak.',1],['Before reading, I knew that bees make honey.',0],['Now I understand that bees dance to show where flowers are.',2],['What do bees eat in winter?',1],['I used to think snakes were slimy, but now I know they are dry.',2]]);
+var TURT='Sea turtles live in the ocean, but mother turtles come to the beach to lay eggs. They dig a hole in the sand and lay about 100 eggs. After two months, the baby turtles hatch and rush to the sea.',FIRE='Fireflies are small beetles that make light in their bodies. They blink their lights at night to find friends. Many fireflies live near rivers and rice fields.';
+var U=[
+{n:'Compare & Contrast',e:'⚖️',c:'#7c3aed',g:'<p><b>Compare</b> = how things are the <b>same</b>. <b>Contrast</b> = how they are <b>different</b>.</p><p>👍 Same words: <i>both, also, too, like, alike, similarly</i></p><p>↔️ Different words: <i>but, however, unlike, while, whereas, on the other hand</i></p><p>A <b>Venn diagram</b> has 3 parts: only A (left) · both (middle) · only B (right).</p>',acts:[
+{id:'v1',n:'Venn Sort',e:'⭕',ins:'Cats and dogs: where does it go in the Venn diagram?',bins:s1.bins,items:s1.items},
+{id:'v2',n:'Signal Words',e:'🚦',ins:'Does the word show same or different?',bins:s2.bins,items:s2.items},
+{id:'v3',n:'Fill the Signal',e:'✏️',ins:'Choose the best signal word.',items:[
+{q:'Cats are pets. Dogs are ___ pets.',o:['also','unlike','however','but'],w:'also adds a similarity.'},
+{q:'Cats climb trees. ___, dogs cannot climb trees.',o:['However','Also','Both','Too'],w:'However shows a difference.'},
+{q:'___ a snake, a dog has legs.',o:['Unlike','Like','Both','Also'],w:'Unlike shows a difference.'},
+{q:'___ rice and corn are grains.',o:['Both','But','However','Unlike'],w:'Both shows they are the same.'},
+{q:'My sister likes tea, ___ I like juice.',o:['but','also','both','too'],w:'but shows a difference.'},
+{q:'Summer is hot ___ winter is cold.',o:['while','also','alike','too'],w:'while joins two different things.'}]},
+{id:'v4',n:'Build It',e:'🧱',ins:'Tap the words in the right order.',items:[
+{t:'tiles',q:'Build a sentence that compares.',a:'Both cats and dogs are pets.',x:['but','unlike'],w:'Both … and … shows they are the same.'},
+{t:'tiles',q:'Build a sentence that contrasts.',a:'Cats climb trees, but dogs cannot.',x:['also','both'],w:'but shows a difference.'},
+{t:'tiles',q:'Build a sentence that contrasts.',a:'Unlike a cat, a dog barks.',x:['like','both'],w:'Unlike shows a difference.'},
+{t:'tiles',q:'Build a sentence that compares.',a:'Apples and oranges are both fruit.',x:['but','unlike'],w:'both shows they are the same.'},
+{t:'tiles',q:'Build a sentence that contrasts.',a:'Summer is hot, while winter is cold.',x:['and','also'],w:'while shows a difference.'}]}]},
+{n:'Taking Notes: 5 Ws',e:'📝',c:'#e8590c',g:'<p>Good notes answer the <b>5 Ws + H</b>:</p><p><b>Who?</b> people or animals · <b>What?</b> what happened · <b>When?</b> time · <b>Where?</b> place · <b>Why?</b> reason · <b>How?</b> the way</p><p>Write <b>key words</b>, not full sentences: <i>Chan – sold mangoes – market – Sunday</i></p>',acts:[
+{id:'n1',n:'Question Words',e:'❓',ins:'Choose the question word.',items:[QW('___ is your teacher? Mr. Dara.','Who'),QW('___ do you live? In Ratanakiri.','Where'),QW('___ does school start? At 7 o’clock.','When'),QW('___ are you late? Because the bus broke.','Why'),QW('___ did you eat? Rice and fish.','What'),QW('___ do you come to school? By bike.','How')]},
+{id:'n2',n:'Sort the Details',e:'🗂️',ins:'Which W does this detail answer?',bins:s3.bins,items:s3.items},
+{id:'n3',n:'Note-Taker',e:'📋',ins:'Read, then fill in the notes table.',items:[
+{t:'notes',p:'On Saturday morning, Sokha and Dara planted vegetables behind their school. They wanted fresh food for the class lunch.',rows:[['Who?',['Sokha and Dara','The class lunch','Their teacher']],['What?',['planted vegetables','ate lunch','built a school']],['When?',['Saturday morning','Monday night','last year']],['Where?',['behind their school','at the market','by the river']],['Why?',['for fresh class lunch food','to win a prize','because it rained']]],w:'Notes use key words.'},
+{t:'notes',p:'At noon on Friday, a small boat carried twelve children across the river to the village school. The bridge was broken, so the boat was the only way.',rows:[['Who?',['twelve children','a boat driver','the teacher']],['What?',['crossed the river by boat','fixed the bridge','went swimming']],['When?',['noon on Friday','Monday morning','at night']],['Where?',['to the village school','to the market','to the clinic']],['Why?',['the bridge was broken','it was a holiday','they liked boats']]],w:'Notes use key words.'},
+{t:'notes',p:'Last week, nurse Mala visited the village clinic to teach families about clean water. She showed them how to boil water because it keeps people healthy.',rows:[['Who?',['nurse Mala','a farmer','the chief']],['What?',['taught about clean water','sold medicine','built a well']],['When?',['last week','next year','last night']],['Where?',['village clinic','river','school bus']],['Why?',['to keep people healthy','to win money','to have fun']],['How?',['by showing how to boil water','by singing','by sending letters']]],w:'Notes use key words.'}]},
+{id:'n4',n:'Best Note',e:'⭐',ins:'Which note keeps the key words?',items:[
+{q:'“Mrs. Chan sold fresh mangoes at the market on Sunday.”',o:['Chan – sold mangoes – market – Sunday','Mrs. Chan sold fresh mangoes at the market on Sunday.','mangoes are good','Sunday is a day'],w:'Notes keep key words and drop extra words.'},
+{q:'“Three boys caught five fish in the river this morning.”',o:['3 boys – 5 fish – river – morning','The boys are happy','Fish live in rivers','Three boys went home'],w:'It has who, what, where and when.'},
+{q:'“The school will close on Friday because of the big storm.”',o:['School closes – Friday – storm','The storm was big and loud','School is fun','Friday comes after Thursday'],w:'It shows what, when and why.'},
+{q:'Which way of taking notes is best?',o:['Key words: short and clear','Copy every word','Draw nothing','Write nothing'],w:'Short key words save time.'}]}]},
+{n:'Sense Verbs + Adjectives',e:'👃',c:'#12915a',g:'<p>5 senses, 5 sense verbs: <b>looks · sounds · smells · tastes · feels</b></p><p>Pattern: <b>thing + sense verb + adjective</b></p><p>✅ The flower smells <b>sweet</b>. ❌ The flower smells sweetly.</p><p>After a sense verb, use an <b>adjective</b> (a describing word), not an adverb (-ly).</p>',acts:[
+{id:'s1',n:'Which Sense?',e:'🎯',ins:'Choose the best sense verb.',items:[WH('The music ___ loud.','sounds'),WH('The rose ___ sweet.','smells'),WH('The blanket ___ soft.','feels'),WH('The lemon ___ sour when I eat it.','tastes'),WH('The sunset ___ beautiful.','looks'),WH('The garbage ___ terrible. I hold my nose.','smells'),WH('The ice ___ cold on my hand.','feels')]},
+{id:'s2',n:'Sense Sort',e:'🧺',ins:'Which sense does the adjective describe?',bins:s4.bins,items:s4.items,five:1},
+{id:'s3',n:'Adjective or Adverb?',e:'🔍',ins:'Choose the correct word.',items:[
+{q:'The cake tastes ___.',o:['good','well'],w:'After a sense verb, use an adjective: good.'},{q:'She looks ___ today.',o:['happy','happily'],w:'Use the adjective happy.'},{q:'The song sounds ___.',o:['beautiful','beautifully'],w:'Use the adjective beautiful.'},{q:'The soup smells ___.',o:['delicious','deliciously'],w:'Use the adjective delicious.'},{q:'The rock feels ___.',o:['rough','roughly'],w:'Use the adjective rough.'},{q:'The lemon tastes ___.',o:['sour','sourly'],w:'Use the adjective sour.'}]},
+{id:'s4',n:'Fix the Mistake',e:'🛠️',ins:'Tap the wrong word.',items:[
+{s:'The flowers smell sweetly.',x:'sweetly.',w:'Use the adjective sweet after smell.'},{s:'The soup tastes deliciously.',x:'deliciously.',w:'Use the adjective delicious.'},{s:'She looks happily today.',x:'happily',w:'Use the adjective happy after looks.'},{s:'The music sounds beautifully.',x:'beautifully.',w:'Use the adjective beautiful.'},{s:'The pillow feels softly.',x:'softly.',w:'Use the adjective soft.'},{s:'The pizza smells well.',x:'well.',w:'Use the adjective good: smells good.'}]},
+{id:'s5',n:'Mystery Box',e:'🎁',ins:'Use the sense clues. What is it?',items:[
+{p:'It looks yellow and round. It smells fresh. It tastes sour. It feels bumpy.',q:'What is it?',o:['a lemon','a banana','a rock','a candle'],w:'Sour and bumpy = a lemon.'},
+{p:'It sounds like a loud trumpet. It looks big and gray. It feels rough and wrinkly.',q:'What is it?',o:['an elephant','a mouse','a cat','a duck'],w:'Big, gray and trumpet sound = an elephant.'},
+{p:'It feels cold. It looks creamy. It tastes sweet. It melts in the sun.',q:'What is it?',o:['ice cream','a stone','rice','a leaf'],w:'Cold, sweet and melting = ice cream.'},
+{p:'It smells smoky. It sounds crackly. It feels hot. It looks orange and bright.',q:'What is it?',o:['a campfire','a flower','a river','a cloud'],w:'Hot, smoky and crackly = a campfire.'}]}]},
+{n:'Making Connections: KWL',e:'🔗',c:'#2563eb',g:'<p>A <b>KWL chart</b> helps you read:</p><p><b>K</b> = What I <b>K</b>now (before reading)<br><b>W</b> = What I <b>W</b>ant to know (before reading)<br><b>L</b> = What I <b>L</b>earned (after reading)</p><p><b>Making connections</b>: link new facts to what you know and to your own life: “This reminds me of…”</p>',acts:[
+{id:'k1',n:'KWL Sort',e:'🗂️',ins:'Is it K, W or L?',bins:s5.bins,items:s5.items},
+{id:'k2',n:'Put in Order',e:'🔢',ins:'Tap the lines in the right order.',items:[
+{t:'ord',q:'Put the KWL steps in order.',a:['Pick a topic','Write what you KNOW (K)','Write what you WANT to know (W)','Read the text','Write what you LEARNED (L)'],w:'K and W come before reading. L comes after.'},
+{t:'ord',q:'Put the KWL chart columns in order.',a:['K · What I Know','W · What I Want to know','L · What I Learned'],w:'K, then W, then L.'}]},
+{id:'k3',n:'Read & Connect',e:'📖',ins:'Read the text, then answer.',items:[
+{p:TURT,q:'Which sentence belongs in the L column (learned from the text)?',o:['Mother turtles lay about 100 eggs in a sand hole.','I want to see a turtle.','Turtles are my favourite animal.','What do turtles eat?'],w:'L = a fact you learned from the text.'},
+{p:TURT,q:'Which W question does this text NOT answer?',o:['How long do sea turtles live?','Where do mother turtles lay eggs?','How many eggs do they lay?','When do the babies hatch?'],w:'The text does not say how long turtles live. You need another source.'},
+{p:TURT,q:'Which sentence makes a connection to your own life?',o:['This reminds me of when I saw chicks hatch at my grandmother’s house.','Sea turtles live in the ocean.','They dig a hole in the sand.','The baby turtles rush to the sea.'],w:'A connection links the text to your life: “This reminds me of…”.'},
+{p:FIRE,q:'Which sentence belongs in the L column?',o:['Fireflies blink their lights to find friends.','I wonder if fireflies bite.','I have seen fireflies.','Why is the sky dark?'],w:'It is a fact from the text.'},
+{p:FIRE,q:'Which sentence makes a connection to your own life?',o:['Fireflies remind me of evenings near our rice field.','Fireflies are beetles.','They blink at night.','They live near rivers.'],w:'It links the text to your own experience.'},
+{p:FIRE,q:'Which is a good W question about fireflies?',o:['Do all fireflies blink the same way?','Fireflies are beetles.','I like fireflies.','Fireflies live near rivers.'],w:'A W question asks something you want to find out.'}]}]}];
+U.forEach(function(u){u.acts.forEach(function(a){a.items.forEach(function(it){it.ins=a.ins;it.five=a.five})})});
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var S={xp:0,st:{},sp:0,org:{}};try{var sv=JSON.parse(localStorage.getItem('rsq')||'null');if(sv)S=sv}catch(e){}
+function save(){try{localStorage.setItem('rsq',JSON.stringify(S))}catch(e){}}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+var app=$('app'),P=null,tm=null;
+function stop(){if(tm){clearInterval(tm);tm=null}document.onkeydown=null;try{speechSynthesis.cancel()}catch(e){}}
+function ust(u){return u.acts.reduce(function(n,a){return n+(S.st[a.id]||0)},0)}
+function home(){stop();var h='<h1>📚 Reading Skills Quest</h1><p class="sub">Four lessons. Play, practise, collect stars!</p><b>XP '+S.xp+' · Level '+(1+Math.floor(S.xp/100))+'</b><div class="bar"><i style="width:'+(S.xp%100)+'%"></i></div>';
+  U.forEach(function(u,i){h+='<button class="cb" style="--c:'+u.c+'" data-u="'+i+'"><span class="e">'+u.e+'</span><b>'+u.n+'</b><small>'+ust(u)+' / '+u.acts.length*3+' stars</small></button>'});
+  h+='<button class="cb" style="--c:#d9480f" id="sp"><span class="e">⏱</span><b>Speed Round</b><small>60 seconds, all lessons. Best: '+S.sp+'</small></button><button class="cb" style="--c:#0f766e" id="og"><span class="e">🗒️</span><b>My Organisers</b><small>Venn diagram, 5 Ws notes and KWL chart</small></button>';
+  app.innerHTML=h;$('sp').onclick=speed;$('og').onclick=function(){org('venn')};Array.prototype.forEach.call(app.querySelectorAll('[data-u]'),function(b){b.onclick=function(){unit(+b.dataset.u)}})}
+function unit(i){stop();var u=U[i],h='<div class="top"><button class="b sm" id="hm">⬅ Home</button><span>'+u.e+' '+u.n+'</span></div><details open><summary>📘 Quick guide</summary>'+u.g+'</details><h2>Games &amp; exercises</h2><div class="grid">';
+  u.acts.forEach(function(a,k){var s=S.st[a.id]||0;h+='<button class="act" style="--c:'+u.c+'" data-a="'+k+'"><b>'+a.e+' '+a.n+'</b><small>'+esc(a.ins)+'</small><span class="st">'+'⭐'.repeat(s)+'☆'.repeat(3-s)+'</span></button>'});
+  app.innerHTML=h+'</div>';$('hm').onclick=home;Array.prototype.forEach.call(app.querySelectorAll('.act'),function(b){b.onclick=function(){play(i,+b.dataset.a)}})}
+function hearts(){return '❤️'.repeat(P.h)+'🖤'.repeat(3-P.h)}
+function play(ui,ai){stop();var u=U[ui],A=u.acts[ai];P={ui:ui,ai:ai,A:A,u:u,items:sh(A.items).slice(0,8),i:0,h:3,ok:0,lock:false};item()}
+function item(){var A=P.A,it=P.items[P.i],t=it.t||(it.s?'err':'mc');P.lock=false;
+  var h='<div class="top"><button class="b sm" id="hm">⬅ Back</button><span>'+(P.i+1)+' / '+P.items.length+'</span><button class="b sm" id="rd" aria-label="Read aloud">🔊</button><span id="hr">'+hearts()+'</span></div><div class="ins" style="--c:'+P.u.c+'">'+esc(A.ins)+'</div><div class="card">'+(it.p?'<div class="pass">'+esc(it.p)+'</div>':'');
+  if(t==='mc')h+='<p class="q">'+esc(it.q)+'</p></div><div class="opts'+(it.five?' five':'')+'" id="op"></div>';
+  else if(t==='tiles'||t==='ord')h+='<p class="q">'+esc(it.q)+'</p><div class="built" id="bt"></div><div class="tiles'+(t==='ord'?' col':'')+'" id="tl"></div><button class="b sm" id="un">⌫ Undo</button> <button class="b go sm" id="ck">Check</button></div>';
+  else if(t==='err')h+='<p class="q">Tap the wrong word.</p><div class="tk" id="tk"></div></div>';
+  else h+='<p class="q">Fill in the notes table.</p><div id="nr"></div><button class="b go sm" id="ck">Check</button></div>';
+  app.innerHTML=h+'<div id="fb"></div>';$('hm').onclick=function(){unit(P.ui)};$('rd').onclick=function(){speak((it.p||'')+' '+(it.q||it.s||'Fill in the notes table.'))};
+  if(t==='mc'){var c=it.o[it.a||0];(it.fix?it.o.slice():sh(it.o)).forEach(function(o){var b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=function(){if(P.lock)return;b.classList.add(o===c?'ok':'no');Array.prototype.forEach.call($('op').children,function(x){x.disabled=true;if(x.textContent===c)x.classList.add('ok')});ans(o===c,c)};$('op').appendChild(b)})}
+  else if(t==='tiles'||t==='ord'){var od=t==='ord',sep=od?'\n':' ',bt=[],bs=[],full=od?it.a.join(sep):it.a;sh(od?it.a:it.a.split(' ').concat(it.x)).forEach(function(w){var b=document.createElement('button');b.className='t';b.textContent=w;b.onclick=function(){if(P.lock)return;b.disabled=true;bt.push(w);bs.push(b);$('bt').textContent=bt.join(sep)};$('tl').appendChild(b)});
+    $('un').onclick=function(){if(P.lock||!bt.length)return;bt.pop();bs.pop().disabled=false;$('bt').textContent=bt.join(sep)};
+    $('ck').onclick=function(){if(P.lock||!bt.length)return;ans(bt.join(sep)===full,full)}}
+  else if(t==='err')it.s.split(' ').forEach(function(w){var b=document.createElement('button');b.className='t';b.textContent=w;b.onclick=function(){if(P.lock)return;var ok=w===it.x;b.classList.add(ok?'ok':'no');Array.prototype.forEach.call($('tk').children,function(x){x.disabled=true;if(!ok&&x.textContent===it.x)x.classList.add('ok')});ans(ok,it.s.replace(it.x,'['+it.x.replace(/[.,]$/,'')+']'))};$('tk').appendChild(b)});
+  else{var sels=[];it.rows.forEach(function(r){var d=document.createElement('div');d.className='row';d.innerHTML='<b>'+r[0]+'</b>';var s=document.createElement('select');s.innerHTML='<option value="">— choose —</option>'+sh(r[1]).map(function(o){return '<option>'+esc(o)+'</option>'}).join('');d.appendChild(s);$('nr').appendChild(d);sels.push(s)});
+    $('ck').onclick=function(){if(P.lock||sels.some(function(s){return !s.value}))return;var ok=true;sels.forEach(function(s,k){var g=s.value===it.rows[k][1][0];if(!g)ok=false;s.className=g?'ok':'no';s.disabled=true});ans(ok,it.rows.map(function(r){return r[0]+' '+r[1][0]}).join('\n'))}}}
+function ans(ok,a){var it=P.items[P.i];P.lock=true;if(ok){P.ok++;S.xp+=10}else P.h--;save();$('hr').textContent=hearts();
+  $('fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'✅ Correct!':'❌ Not quite.')+'</b> '+(ok?'':(a.indexOf('\n')>-1?'Correct answer:\n'+esc(a)+'\n':'Answer: <b>'+esc(a)+'</b>. '))+esc(it.w)+'</div><button class="b go" id="nx">'+(P.h<=0||P.i+1>=P.items.length?'See result':'Next ▶')+'</button>';
+  $('nx').onclick=nx;$('nx').focus();document.onkeydown=function(e){if(e.key==='Enter'&&P.lock){e.preventDefault();nx()}}}
+function nx(){document.onkeydown=null;P.i++;if(P.h<=0||P.i>=P.items.length)finish();else item()}
+function finish(){var s=Math.max(0,P.h);if(s>(S.st[P.A.id]||0)){S.st[P.A.id]=s;save()}var nxt=P.u.acts[P.ai+1];
+  app.innerHTML='<div class="center"><p class="sub">'+esc(P.A.n)+'</p><p class="big">'+(s?'⭐'.repeat(s):'💤')+'</p><h2>'+(s?(s===3?'Perfect!':'Well done!'):'Out of hearts')+'</h2><p>'+P.ok+' / '+P.items.length+' correct'+(s?'':'. Read the quick guide and try again!')+'</p><p><button class="b go" id="ag">↻ Try again</button> '+(nxt&&s?'<button class="b" id="nn">Next ▶</button> ':'')+'<button class="b" id="un">Back to lesson</button></p></div>';
+  $('ag').onclick=function(){play(P.ui,P.ai)};if($('nn'))$('nn').onclick=function(){play(P.ui,P.ai+1)};$('un').onclick=function(){unit(P.ui)}}
+function speed(){stop();var pool=[];U.forEach(function(u){u.acts.forEach(function(a){a.items.forEach(function(it){if(!it.t&&!it.s)pool.push(it)})})});
+  var q=sh(pool),i=0,sc=0,st=0,end=Date.now()+60000,lock=false,over=false;
+  app.innerHTML='<div class="top"><button class="b sm" id="hm">⬅ Home</button><span id="hud"></span></div><div class="tmr" style="--c:#d9480f"><i id="tb"></i></div><div class="ins" id="si" style="--c:#d9480f"></div><div class="card" id="sq"></div><div class="opts" id="op"></div><div id="fb"></div>';$('hm').onclick=home;
+  function hud(){$('hud').textContent='Score '+sc+' · 🔥 '+st}
+  function nq(){lock=false;$('fb').innerHTML='';if(i>=q.length){q=sh(pool);i=0}var it=q[i++],c=it.o[it.a||0];$('si').textContent=it.ins;$('sq').innerHTML=(it.p?'<div class="pass">'+esc(it.p)+'</div>':'')+'<p class="q">'+esc(it.q)+'</p>';$('op').className='opts'+(it.five?' five':'');$('op').innerHTML='';
+    (it.fix?it.o.slice():sh(it.o)).forEach(function(o){var b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=function(){if(lock||over)return;lock=true;var ok=o===c;b.classList.add(ok?'ok':'no');Array.prototype.forEach.call($('op').children,function(x){x.disabled=true;if(x.textContent===c)x.classList.add('ok')});
+      if(ok){sc+=10+Math.min(st,5)*2;st++}else{st=0;$('fb').innerHTML='<div class="fb no">'+esc(it.w)+'</div>'}hud();setTimeout(function(){if(!over)nq()},ok?350:1700)};$('op').appendChild(b)})}
+  hud();nq();tm=setInterval(function(){var l=end-Date.now();$('tb').style.width=Math.max(0,l/600)+'%';if(l<=0){over=true;stop();var nb=sc>S.sp;if(nb)S.sp=sc;S.xp+=Math.floor(sc/5);save();
+    app.innerHTML='<div class="center"><p class="sub">Speed Round</p><p class="big">'+sc+' pts</p><h2>'+(nb?'🏆 New best score!':'Best: '+S.sp)+'</h2><p><button class="b go" id="ag">↻ Again</button> <button class="b" id="hm2">Home</button></p></div>';$('ag').onclick=speed;$('hm2').onclick=home}},150)}
+var OG={venn:['⭕ Venn diagram',['Only A (different)','Both (same)','Only B (different)'],'Compare and contrast two things.'],w5:['📝 5 Ws notes',['Who?','What?','When?','Where?','Why?','How?'],'Write key words only.'],kwl:['🔗 KWL chart',['K · What I Know','W · What I Want to know','L · What I Learned'],'Fill K and W before reading, L after.']};
+function org(k){stop();var d=OG[k],O=S.org[k]=S.org[k]||{};
+  var h='<div class="top"><button class="b sm" id="hm">⬅ Home</button><span>🗒️ My Organisers</span></div><div class="chips">'+Object.keys(OG).map(function(x){return '<button class="chip" data-k="'+x+'" aria-pressed="'+(x===k)+'">'+OG[x][0]+'</button>'}).join('')+'</div><p class="sub">'+d[2]+' Your work is saved on this device.</p>'+(k==='venn'?'<div class="org"><div><label>Thing A</label><input type="text" id="ta" value="'+esc(O.ta||'')+'"></div><div><label>Thing B</label><input type="text" id="tb2" value="'+esc(O.tb||'')+'"></div></div><br>':'')+'<div class="org">';
+  d[1].forEach(function(l,i){h+='<div><label for="f'+i+'">'+l+'</label><textarea id="f'+i+'">'+esc(O['f'+i]||'')+'</textarea></div>'});
+  app.innerHTML=h+'</div><p><button class="b go" id="cp">📋 Copy my notes</button> <button class="b" id="cl">Clear</button></p><p class="sub" id="cm"></p>';
+  $('hm').onclick=home;Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(b){b.onclick=function(){org(b.dataset.k)}});
+  Array.prototype.forEach.call(document.querySelectorAll('textarea,input'),function(x){x.oninput=function(){var m={ta:'ta',tb2:'tb'};O[m[x.id]||x.id]=x.value;save()}});
+  $('cl').onclick=function(){if(confirm('Clear this organiser?')){S.org[k]={};save();org(k)}};
+  $('cp').onclick=function(){var t=d[0]+(k==='venn'?'\n'+(O.ta||'A')+' vs '+(O.tb||'B'):'')+'\n';d[1].forEach(function(l,i){t+='\n'+l+'\n'+(O['f'+i]||'')+'\n'});var m=$('cm');try{navigator.clipboard.writeText(t).then(function(){m.textContent='Copied! Paste it into a note or message.'},function(){m.textContent='Could not copy. Select the text in the boxes instead.'})}catch(e){m.textContent='Could not copy. Select the text in the boxes instead.'}}}
+home();
+</script>
+</body>
+</html>
